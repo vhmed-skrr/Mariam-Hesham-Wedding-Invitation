@@ -1,0 +1,273 @@
+/* Section 2: Date Reveal & Quran Verse in Lace Envelope */
+.date-verse-section {
+  position: relative;
+  width: 100%;
+  padding: var(--space-xl) var(--space-md);
+  background-color: var(--color-bg-paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  text-align: center;
+}
+
+/* Part A: Scratch-to-Reveal Date */
+.date-reveal-block {
+  width: 100%;
+  max-width: var(--card-max-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.date-reveal__title {
+  font-size: clamp(2.15rem, 9vw, 2.75rem);
+}
+
+.date-reveal__hint {
+  font-family: var(--font-eyebrow);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--color-ink-muted);
+}
+
+.scratch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin-top: var(--space-xs);
+}
+
+.scratch-tile-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.scratch-tile {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.15;
+  border-radius: var(--radius-card);
+  background: radial-gradient(circle at 35% 30%, #faf7f1 0%, var(--color-surface-tile) 100%);
+  border: 1px solid rgba(164, 140, 105, 0.38);
+  box-shadow: 0 6px 18px rgba(43, 28, 19, 0.06);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scratch-tile__value {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 4.4vw, 1.5rem);
+  font-weight: 500;
+  color: var(--color-ink-primary);
+  padding: 4px;
+  user-select: none;
+}
+
+.scratch-tile__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  touch-action: none;
+  cursor: grab;
+  transition: opacity 0.4s var(--ease-luxury);
+}
+
+.scratch-tile__canvas:active {
+  cursor: grabbing;
+}
+
+.scratch-tile.is-revealed .scratch-tile__canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Subtle sparkle burst on auto-reveal */
+.scratch-tile__sparkle {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 253, 251, 0.9) 0%,
+    rgba(184, 160, 122, 0.45) 45%,
+    rgba(184, 160, 122, 0) 75%
+  );
+  transform: scale(0.6);
+}
+
+.scratch-tile.is-sparkling .scratch-tile__sparkle {
+  animation: tileSparkle 0.55s var(--ease-out-expo) forwards;
+}
+
+@keyframes tileSparkle {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.65);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+.scratch-tile__fallback {
+  font-family: var(--font-eyebrow);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  padding: 4px 10px;
+  border: 1px solid rgba(164, 140, 105, 0.35);
+  border-radius: var(--radius-pill);
+  transition: opacity var(--dur-fast) var(--ease-luxury),
+    background-color var(--dur-fast) var(--ease-luxury);
+}
+
+.scratch-tile__fallback:hover {
+  background-color: var(--color-surface-card);
+  color: var(--color-ink-primary);
+}
+
+.scratch-tile__fallback.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.date-reveal__unlocked {
+  min-height: 2.25rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 7vw, 2.35rem);
+  color: var(--color-accent-gold-dark);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.8s var(--ease-luxury), transform 0.8s var(--ease-luxury);
+}
+
+.date-reveal__unlocked.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Part B: Quran Verse in 2-Layer Lace Envelope */
+.verse-block {
+  position: relative;
+  width: 100%;
+  max-width: var(--card-max-width);
+  padding-top: var(--space-md);
+  opacity: 0.38;
+  transform: translateY(12px);
+  transition: opacity 0.9s var(--ease-luxury), transform 0.9s var(--ease-luxury);
+}
+
+.verse-block.is-unlocked {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.verse-envelope {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1050 / 1155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.verse-envelope__back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: var(--z-lace-back);
+  pointer-events: none;
+  user-select: none;
+}
+
+.verse-card {
+  position: relative;
+  z-index: var(--z-verse-card);
+  width: 82%;
+  padding: var(--space-sm) 18px 116px;
+  background-color: var(--color-surface-verse);
+  border: 1px solid rgba(164, 140, 105, 0.35);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-verse);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  will-change: transform;
+}
+
+.verse-card__ornament {
+  width: 68px;
+  height: 12px;
+  color: var(--color-accent-gold);
+}
+
+.verse-card__bismillah {
+  font-family: var(--font-arabic);
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: var(--color-accent-gold-dark);
+}
+
+.verse-card__text {
+  font-family: var(--font-arabic);
+  font-size: 1.0625rem;
+  line-height: 1.82;
+  color: var(--color-ink-verse);
+  text-align: center;
+}
+
+.verse-card__brackets {
+  color: var(--color-accent-gold);
+  margin: 0 4px;
+}
+
+.verse-card__ref {
+  font-family: var(--font-arabic);
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.verse-envelope__front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: var(--z-lace-front);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scratch-tile__canvas,
+  .scratch-tile__fallback,
+  .date-reveal__unlocked,
+  .verse-block {
+    transition: opacity 0.25s ease;
+    transform: none;
+  }
+
+  .scratch-tile.is-sparkling .scratch-tile__sparkle {
+    animation: none;
+  }
+}

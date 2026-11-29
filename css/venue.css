@@ -1,0 +1,214 @@
+/* Section 4: Wedding Venue & Map */
+
+.venue-section {
+  position: relative;
+  width: 100%;
+  padding: var(--space-lg) var(--space-sm) var(--space-xl);
+  background-color: var(--color-bg-paper);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.venue-floral {
+  position: absolute;
+  bottom: 24px;
+  right: -36px;
+  width: 146px;
+  aspect-ratio: 480 / 760;
+  pointer-events: none;
+  user-select: none;
+  z-index: var(--z-floral);
+  opacity: 0.85;
+  transform-origin: center bottom;
+  will-change: transform;
+  animation: venueFloralSway calc(var(--dur-sway) * 1.05) ease-in-out infinite alternate;
+}
+
+@keyframes venueFloralSway {
+  0% {
+    transform: rotate(-0.7deg) translateY(0);
+  }
+  100% {
+    transform: rotate(0.8deg) translateY(-3px);
+  }
+}
+
+.venue-container {
+  position: relative;
+  z-index: var(--z-interactive);
+  width: 100%;
+  max-width: var(--card-max-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.venue-eyebrow {
+  margin-bottom: 6px;
+}
+
+.venue-title {
+  font-size: clamp(2.15rem, 8.5vw, 2.75rem);
+  margin-bottom: 12px;
+}
+
+.venue-name {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-ink-primary);
+  margin-bottom: 4px;
+}
+
+.venue-address {
+  font-family: var(--font-eyebrow);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: 24px;
+}
+
+/* Ornamental Arched Frame */
+.venue-arch-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 308px;
+  padding: 10px;
+  border-radius: var(--radius-arch);
+  border: 1px solid rgba(164, 140, 105, 0.48);
+  background-color: var(--color-surface-card);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 24px;
+}
+
+.venue-arch-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: var(--radius-arch);
+  border: 1px dashed rgba(164, 140, 105, 0.35);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.venue-arch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 3.55;
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+  background-color: var(--color-surface-tile);
+}
+
+.venue-map-frame {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: calc(100% + 56px);
+  margin-top: -56px;
+  border: 0;
+  filter: sepia(0.32) saturate(0.72) contrast(0.97) brightness(1.02);
+}
+
+.venue-arch.is-fallback .venue-map-frame {
+  display: none;
+}
+
+/* Static Fallback Card (behind iframe while loading, or foreground on error/offline) */
+.venue-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background: radial-gradient(
+    circle at 50% 35%,
+    #fffdfb 0%,
+    var(--color-surface-card) 65%,
+    #efe6d6 100%
+  );
+  text-align: center;
+}
+
+.venue-arch.is-fallback .venue-fallback {
+  z-index: 4;
+}
+
+.venue-fallback__pin {
+  width: 32px;
+  height: 32px;
+  color: var(--color-accent-gold-dark);
+  margin-bottom: 10px;
+}
+
+.venue-fallback__name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-ink-primary);
+  margin-bottom: 4px;
+}
+
+.venue-fallback__address {
+  font-family: var(--font-eyebrow);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: 14px;
+}
+
+.venue-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 196px;
+  min-height: 44px;
+  padding: 11px 28px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ink-primary);
+  color: var(--color-bg-paper);
+  font-family: var(--font-eyebrow);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-luxury),
+    opacity var(--dur-fast) var(--ease-luxury);
+}
+
+.venue-cta:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.venue-cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.venue-fallback .venue-cta {
+  min-width: 164px;
+  min-height: 40px;
+  padding: 9px 20px;
+  font-size: 0.625rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venue-floral {
+    animation: none;
+  }
+
+  .venue-cta {
+    transition: none;
+  }
+}

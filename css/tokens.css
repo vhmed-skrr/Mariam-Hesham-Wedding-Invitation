@@ -1,0 +1,76 @@
+/* Design Tokens — Champagne Lace Wedding Invitation */
+:root {
+  /* Color Palette */
+  --color-bg-paper: #fffdfb;
+  --color-bg-hero: #d8d1c6;
+  --color-surface-card: #fbf8f2;
+  --color-surface-verse: #fbf8f3;
+  --color-surface-tile: #f5f1ea;
+  --color-ink-primary: #2b1c13;
+  --color-ink-verse: #2f2118;
+  --color-ink-muted: #6f5d4c;
+  --color-ink-footer: #4a4a4a;
+  --color-accent-gold: #a48c69;
+  --color-accent-gold-light: #b8a07a;
+  --color-accent-gold-dark: #8c7250;
+  --color-focus-ring: #8c7250;
+
+  /* Typography */
+  --font-script: "Pinyon Script", "Brush Script MT", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-eyebrow: "Cinzel", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-arabic: "Amiri Quran", "Amiri", "Traditional Arabic", serif;
+
+  /* Layout & Spacing */
+  --stage-max-width: 440px;
+  --card-max-width: 352px;
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+  --radius-card: 4px;
+  --radius-arch: 154px 154px 3px 3px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-verse: -7px -7px 19px 0 rgba(42, 38, 38, 0.09);
+  --shadow-card: 0 12px 32px rgba(43, 28, 19, 0.08);
+  --shadow-audio: 0 8px 24px rgba(43, 28, 19, 0.22);
+
+  /* Motion Durations & Easings */
+  --ease-luxury: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 0.84, 0.3, 1);
+  --ease-odometer: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --dur-fast: 0.3s;
+  --dur-reveal: 1.1s;
+  --dur-sway: 8.2s;
+  --dur-scene: 3.6s;
+
+  /* Z-Index Layers */
+  --z-base: 1;
+  --z-bg-texture: 2;
+  --z-floral: 4;
+  --z-lace-back: 10;
+  --z-verse-card: 20;
+  --z-lace-front: 30;
+  --z-interactive: 40;
+  --z-audio-toggle: 900;
+  --z-gate: 1000;
+  --z-gate-flap-left: 1001;
+  --z-gate-flap-right: 1002;
+  --z-gate-flap-bottom: 1003;
+  --z-gate-flap-top: 1004;
+  --z-gate-seal: 1005;
+  --z-gate-hint: 1006;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur-reveal: 0.01ms;
+    --dur-sway: 0.01ms;
+    --dur-scene: 0.01ms;
+  }
+}

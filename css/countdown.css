@@ -1,0 +1,300 @@
+/* Section 3: Countdown & Save the Date */
+
+.countdown-section {
+  position: relative;
+  width: 100%;
+  padding: var(--space-xl) var(--space-sm);
+  background-color: var(--color-bg-paper);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.countdown-floral {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: var(--z-floral);
+  opacity: 0.85;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.countdown-floral--left {
+  top: 12px;
+  left: -34px;
+  width: 132px;
+  aspect-ratio: 450 / 624;
+  animation: countdownSwayLeft var(--dur-sway) ease-in-out infinite alternate;
+}
+
+.countdown-floral--right {
+  bottom: 10px;
+  right: -28px;
+  width: 124px;
+  aspect-ratio: 390 / 755;
+  animation: countdownSwayRight calc(var(--dur-sway) * 1.12) ease-in-out infinite alternate;
+}
+
+@keyframes countdownSwayLeft {
+  0% {
+    transform: rotate(-0.8deg) translateY(0);
+  }
+  100% {
+    transform: rotate(0.9deg) translateY(-3px);
+  }
+}
+
+@keyframes countdownSwayRight {
+  0% {
+    transform: rotate(0.8deg) translateY(0);
+  }
+  100% {
+    transform: rotate(-0.9deg) translateY(-3px);
+  }
+}
+
+.countdown-card {
+  position: relative;
+  width: 100%;
+  max-width: var(--card-max-width);
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--color-surface-card);
+  border: 1px solid rgba(164, 140, 105, 0.34);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  overflow: hidden;
+  z-index: var(--z-interactive);
+}
+
+.countdown-card::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(164, 140, 105, 0.2);
+  border-radius: calc(var(--radius-card) - 2px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.countdown-card__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: var(--z-bg-texture);
+}
+
+.countdown-card__inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.countdown-eyebrow {
+  margin-bottom: 6px;
+}
+
+.countdown-title {
+  font-size: clamp(2.1rem, 8.5vw, 2.7rem);
+  margin-bottom: 10px;
+}
+
+.countdown-date {
+  font-family: var(--font-eyebrow);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: 14px;
+}
+
+.countdown-ornament {
+  width: 84px;
+  height: 14px;
+  color: var(--color-accent-gold);
+  margin-bottom: 22px;
+}
+
+/* 4-column timer */
+.countdown-timer {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.countdown-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 2px;
+}
+
+.countdown-unit + .countdown-unit::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14%;
+  bottom: 14%;
+  width: 1px;
+  background-color: rgba(164, 140, 105, 0.35);
+}
+
+.countdown-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.2em;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 7.2vw, 2.35rem);
+  line-height: 1.1;
+  color: var(--color-ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-digit {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.countdown-digit.is-ticking {
+  animation: countdownDigitTick var(--dur-fast) var(--ease-odometer) both;
+}
+
+@keyframes countdownDigitTick {
+  0% {
+    opacity: 0.2;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.countdown-label {
+  margin-top: 6px;
+  font-family: var(--font-eyebrow);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.countdown-finished {
+  display: none;
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 8vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--color-ink-primary);
+  padding: 12px 0;
+}
+
+.countdown-timer[data-finished="true"] .countdown-grid {
+  display: none;
+}
+
+.countdown-timer[data-finished="true"] .countdown-finished {
+  display: block;
+}
+
+.countdown-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-ink-muted);
+  margin-bottom: 24px;
+}
+
+.countdown-subtitle.is-hidden {
+  display: none;
+}
+
+.countdown-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.countdown-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 196px;
+  min-height: 44px;
+  padding: 11px 28px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ink-primary);
+  color: var(--color-bg-paper);
+  font-family: var(--font-eyebrow);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: transform var(--dur-fast) var(--ease-luxury),
+    opacity var(--dur-fast) var(--ease-luxury);
+}
+
+.countdown-cta:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.countdown-cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.countdown-gcal-link {
+  font-family: var(--font-eyebrow);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent-gold-dark);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(164, 140, 105, 0.45);
+  padding-bottom: 2px;
+  transition: opacity var(--dur-fast) var(--ease-luxury);
+}
+
+.countdown-gcal-link:hover {
+  opacity: 0.75;
+}
+
+@media (max-width: 375px) {
+  .countdown-card {
+    padding: var(--space-md) var(--space-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown-floral--left,
+  .countdown-floral--right {
+    animation: none;
+  }
+
+  .countdown-digit.is-ticking {
+    animation: none;
+  }
+
+  .countdown-cta,
+  .countdown-gcal-link {
+    transition: none;
+  }
+}

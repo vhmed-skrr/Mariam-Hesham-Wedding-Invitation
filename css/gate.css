@@ -1,0 +1,159 @@
+/* Envelope Gate Overlay (fixed, inset: 0, 100dvh, highest z-index) */
+.gate-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: var(--z-gate);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background-color: var(--color-bg-hero);
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.gate-stage {
+  position: relative;
+  width: 100%;
+  max-width: var(--stage-max-width);
+  height: 100%;
+  overflow: hidden;
+}
+
+.gate-back {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #f5efe4 0%, #e6dccb 100%);
+  z-index: var(--z-gate);
+}
+
+.gate-flap {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.gate-flap--left {
+  top: 0;
+  left: 0;
+  width: 68%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  z-index: var(--z-gate-flap-left);
+}
+
+.gate-flap--right {
+  top: 0;
+  right: 0;
+  width: 69%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  z-index: var(--z-gate-flap-right);
+}
+
+.gate-flap--bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 58%;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: var(--z-gate-flap-bottom);
+}
+
+.gate-flap-top-perspective {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56%;
+  perspective: 1100px;
+  pointer-events: none;
+  z-index: var(--z-gate-flap-top);
+}
+
+.gate-flap--top {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform-origin: top center;
+  backface-visibility: hidden;
+}
+
+.gate-seal-btn {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  z-index: var(--z-gate-seal);
+  width: clamp(118px, 30vw, 148px);
+  height: clamp(118px, 30vw, 148px);
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  will-change: transform, opacity;
+  transition: transform var(--dur-fast) var(--ease-luxury);
+}
+
+.gate-seal-btn:hover {
+  transform: scale(1.04);
+}
+
+.gate-seal-btn:active {
+  transform: scale(0.97);
+}
+
+.gate-seal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.gate-hint {
+  position: absolute;
+  top: calc(50% + clamp(78px, 19vw, 96px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-gate-hint);
+  font-family: var(--font-eyebrow);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: gateHintPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes gateHintPulse {
+  0%,
+  100% {
+    opacity: 0.52;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-seal-btn {
+    transition: none;
+  }
+
+  .gate-hint {
+    animation: none;
+    opacity: 0.85;
+  }
+}

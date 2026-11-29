@@ -1,0 +1,254 @@
+/* Section 1: Hero */
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--space-xl) + env(safe-area-inset-top, 0px)) var(--space-md)
+    calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
+  background-color: var(--color-bg-hero);
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-base);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-backdrop__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  will-change: transform;
+}
+
+.hero-backdrop__dissolve {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 28%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 253, 251, 0) 0%,
+    rgba(255, 253, 251, 0.72) 55%,
+    var(--color-bg-paper) 100%
+  );
+  z-index: var(--z-bg-texture);
+  pointer-events: none;
+}
+
+/* Botanical Floral Ornaments (non-interactive) */
+.hero-floral {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: var(--z-floral);
+  will-change: transform, opacity;
+}
+
+.hero-floral--top-left {
+  top: -18px;
+  left: -40px;
+  width: 38%;
+  max-width: 168px;
+  aspect-ratio: 521 / 680;
+  transform-origin: top left;
+  animation: heroSwayA 8.4s ease-in-out infinite alternate;
+}
+
+.hero-floral--top-right {
+  top: -8px;
+  right: -44px;
+  width: 34%;
+  max-width: 146px;
+  aspect-ratio: 480 / 760;
+  transform-origin: top right;
+  animation: heroSwayB 9.2s ease-in-out infinite alternate;
+}
+
+.hero-floral--bottom-left {
+  bottom: 16px;
+  left: -42px;
+  width: 32%;
+  max-width: 138px;
+  aspect-ratio: 450 / 624;
+  transform-origin: bottom left;
+  animation: heroSwayB 7.8s ease-in-out infinite alternate;
+}
+
+.hero-floral--bottom-right {
+  bottom: -6px;
+  right: -42px;
+  width: 30%;
+  max-width: 132px;
+  aspect-ratio: 390 / 755;
+  transform-origin: bottom right;
+  animation: heroSwayA 8.8s ease-in-out infinite alternate;
+}
+
+@keyframes heroSwayA {
+  0% {
+    transform: rotate(-0.8deg) translateY(0px);
+  }
+  100% {
+    transform: rotate(0.9deg) translateY(-5px);
+  }
+}
+
+@keyframes heroSwayB {
+  0% {
+    transform: rotate(0.8deg) translateY(0px);
+  }
+  100% {
+    transform: rotate(-0.8deg) translateY(5px);
+  }
+}
+
+/* Centered Typography Card */
+.hero-content {
+  position: relative;
+  z-index: var(--z-interactive);
+  width: 100%;
+  max-width: var(--card-max-width);
+  padding-inline: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.hero-eyebrow {
+  letter-spacing: 0.26em;
+  line-height: 1.6;
+}
+
+.hero-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: var(--space-xs) 0;
+  color: var(--color-ink-primary);
+}
+
+.hero-names__partner {
+  font-family: var(--font-script);
+  font-size: clamp(2.65rem, 11.5vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.hero-names__amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--color-accent-gold);
+  line-height: 1;
+}
+
+/* 3-Column Date Grid: Month | Day | Year */
+.hero-date-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 280px;
+  margin: var(--space-xs) 0;
+}
+
+.hero-date-grid__label {
+  font-family: var(--font-eyebrow);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--color-ink-primary);
+}
+
+.hero-date-grid__day-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-sm);
+}
+
+.hero-date-grid__rule {
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  width: 1px;
+  background-color: var(--color-accent-gold);
+  opacity: 0.65;
+  transform-origin: center;
+}
+
+.hero-date-grid__rule--left {
+  left: 0;
+}
+
+.hero-date-grid__rule--right {
+  right: 0;
+}
+
+.hero-date-grid__day {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-ink-primary);
+}
+
+.hero-time {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.0625rem;
+  color: var(--color-ink-muted);
+}
+
+.hero-venue {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--space-xs);
+}
+
+.hero-venue__name {
+  font-family: var(--font-eyebrow);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-primary);
+}
+
+.hero-venue__address {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+.hero-dresscode {
+  margin-top: var(--space-xs);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-floral--top-left,
+  .hero-floral--top-right,
+  .hero-floral--bottom-left,
+  .hero-floral--bottom-right {
+    animation: none;
+  }
+}
