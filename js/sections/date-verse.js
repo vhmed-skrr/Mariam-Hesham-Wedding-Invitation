@@ -1,5 +1,6 @@
 import { qs, qsa, resolveAsset } from "../utils/dom.js";
 import { getGsap } from "../utils/motion.js";
+import { registerSectionEntrance, registerParallax, registerSectionExit } from "../scroll.js";
 
 const BRUSH_RADIUS = 16;
 const REVEAL_THRESHOLD = 0.5;
@@ -62,9 +63,10 @@ function paintGoldFoil(canvas, label) {
   ctx.lineWidth = 1;
   ctx.strokeRect(5.5, 5.5, width - 11, height - 11);
 
-  // Centered tile label ("Day", "Month", "Year")
+  // Centered tile label ("Day", "Month", "Year") scaled with card width
+  const labelPx = Math.max(13, Math.min(15, Math.round(width * 0.14)));
   ctx.fillStyle = "rgba(255, 253, 251, 0.92)";
-  ctx.font = '500 11px "Cinzel", Georgia, serif';
+  ctx.font = `500 ${labelPx}px "Cinzel", Georgia, serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(label.toUpperCase(), width / 2, height / 2);
@@ -147,6 +149,10 @@ function hydrateSection(config) {
   config.dateReveal.tiles.forEach((tileData, idx) => {
     const wrap = tileEls[idx];
     if (!wrap) return;
+    const tileEl = qs(".scratch-tile", wrap);
+    if (tileEl && tileData.key) {
+      tileEl.classList.add(`scratch-tile--${tileData.key}`);
+    }
     const valueEl = qs(".scratch-tile__value", wrap);
     const btnEl = qs(".scratch-tile__fallback", wrap);
     if (valueEl) valueEl.textContent = tileData.value;
@@ -213,11 +219,72 @@ export function init(ctx) {
   hydrateSection(ctx.config);
 
   const wraps = qsa(".scratch-tile-wrap", sectionEl);
+  const dateRevealBlock = qs("#date-reveal-block", sectionEl);
   const unlockedEl = qs("#date-reveal-unlocked", sectionEl);
   const verseBlockEl = qs("#verse-block", sectionEl);
+  const SHIMMER_DELAY_MS = 10000;
   let revealedCount = 0;
+  let shimmerTimerId = null;
+
+  if (dateRevealBlock) {
+    registerSectionEntrance(dateRevealBlock, ["#date-reveal-title", "#date-reveal-hint", ".scratch-grid"]);
+    registerParallax("#date-reveal-hint", { y: 8, trigger: dateRevealBlock });
+    registerSectionExit(dateRevealBlock, "#verse-block");
+  }
+  if (verseBlockEl) {
+    registerSectionEntrance(verseBlockEl, ["#verse-card__ornament", "#verse-bismillah", "#verse-text", "#verse-reference"]);
+    registerParallax("#verse-envelope-back", { y: 14, trigger: verseBlockEl });
+    registerSectionExit(verseBlockEl, "#section-countdown");
+  }
+
+  function clearShimmerHint() {
+    qsa(".scratch-tile.is-hint-shimmer", sectionEl).forEach((el) => {
+      el.classList.remove("is-hint-shimmer");
+    });
+  }
+
+  function scheduleShimmerHint() {
+    if (shimmerTimerId !== null) {
+      window.clearTimeout(shimmerTimerId);
+      shimmerTimerId = null;
+    }
+    clearShimmerHint();
+    if (ctx.reducedMotion || revealedCount >= wraps.length) return;
+    shimmerTimerId = window.setTimeout(() => {
+      if (revealedCount >= wraps.length) return;
+      qsa(".scratch-tile:not(.is-revealed)", sectionEl).forEach((el) => {
+        el.classList.add("is-hint-shimmer");
+      });
+    }, SHIMMER_DELAY_MS);
+  }
+
+  if (dateRevealBlock && !ctx.reducedMotion && typeof IntersectionObserver === "function") {
+    const hintObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting) && revealedCount < wraps.length) {
+          scheduleShimmerHint();
+          hintObserver.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    hintObserver.observe(dateRevealBlock);
+    cleanupFns.push(() => hintObserver.disconnect());
+  }
+
+  cleanupFns.push(() => {
+    if (shimmerTimerId !== null) {
+      window.clearTimeout(shimmerTimerId);
+      shimmerTimerId = null;
+    }
+  });
 
   function unlockAllDone() {
+    if (shimmerTimerId !== null) {
+      window.clearTimeout(shimmerTimerId);
+      shimmerTimerId = null;
+    }
+    clearShimmerHint();
     if (unlockedEl) {
       unlockedEl.classList.add("is-visible");
     }
@@ -239,6 +306,7 @@ export function init(ctx) {
       if (isRevealed) return;
       isRevealed = true;
       tile.classList.add("is-revealed");
+      tile.classList.remove("is-hint-shimmer");
       if (!ctx.reducedMotion) {
         tile.classList.add("is-sparkling");
       }
@@ -248,8 +316,13 @@ export function init(ctx) {
         fallbackBtn.disabled = true;
       }
       revealedCount += 1;
+      if (typeof ctx.onScratchProgress === "function") {
+        ctx.onScratchProgress(revealedCount, wraps.length);
+      }
       if (revealedCount >= wraps.length) {
         unlockAllDone();
+      } else {
+        scheduleShimmerHint();
       }
     }
 
@@ -258,10 +331,33 @@ export function init(ctx) {
       return;
     }
 
-    const canvasCtx = paintGoldFoil(canvas, tileConfig.label);
+    let canvasCtx = null;
+    try {
+      canvasCtx = paintGoldFoil(canvas, tileConfig.label);
+    } catch {
+      canvasCtx = null;
+    }
     if (!canvasCtx) {
       revealTile();
       return;
+    }
+
+    if (typeof ResizeObserver === "function") {
+      let lastW = Math.round(canvas.getBoundingClientRect().width);
+      const tileResizeObserver = new ResizeObserver(() => {
+        if (isRevealed) return;
+        const nextW = Math.round(canvas.getBoundingClientRect().width);
+        if (nextW > 0 && nextW !== lastW) {
+          lastW = nextW;
+          try {
+            paintGoldFoil(canvas, tileConfig.label);
+          } catch {
+            revealTile();
+          }
+        }
+      });
+      tileResizeObserver.observe(tile);
+      cleanupFns.push(() => tileResizeObserver.disconnect());
     }
 
     let activePointerId = null;
@@ -290,6 +386,7 @@ export function init(ctx) {
 
     function onPointerDown(e) {
       if (isRevealed) return;
+      scheduleShimmerHint();
       activePointerId = e.pointerId;
       canvas.setPointerCapture(e.pointerId);
       const pt = getLocalPoint(e);

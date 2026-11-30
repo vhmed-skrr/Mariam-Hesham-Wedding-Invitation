@@ -4,15 +4,15 @@
  */
 export const INVITATION_CONFIG = {
   meta: {
-    title: "Mariam & Hesham — Wedding Invitation",
-    description: "أنت مدعو لحضور حفل زفاف Mariam & Hesham.",
+    title: "Hesham & Mariam — Wedding Invitation",
+    description: "أنت مدعو لحضور حفل زفاف Hesham & Mariam.",
     lang: "en",
   },
   couple: {
-    partnerOne: "Mariam",
-    partnerTwo: "Hesham",
+    partnerOne: "Hesham",
+    partnerTwo: "Mariam",
     ampersand: "&",
-    displayNames: "Mariam & Hesham",
+    displayNames: "Hesham & Mariam",
   },
   gate: {
     ariaLabel: "Open invitation",
@@ -77,5 +77,18 @@ export const INVITATION_CONFIG = {
     slot: "song",
     labelPlay: "Play background music",
     labelPause: "Pause background music",
+  },
+  pacing: {
+    enabled: true,
+    firstVisitOnly: true,
+    showCue: true,
+    reducedMotionDwellMs: 1500,
+    dwellMs: {
+      hero: 3500,
+      verse: 3000,
+      countdown: 3000,
+      venue: 3000,
+      gallery: 3000,
+    },
   },
 };

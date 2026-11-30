@@ -1,5 +1,6 @@
 import { qs, qsa, resolveAsset } from "../utils/dom.js";
 import { getGsap } from "../utils/motion.js";
+import { registerParallax, registerSectionExit } from "../scroll.js";
 
 let sectionEl = null;
 let introTimeline = null;
@@ -134,6 +135,8 @@ export function init(ctx) {
   if (!sectionEl) return;
 
   hydrateHero(ctx.config);
+  registerParallax(".hero-backdrop", { y: 24, trigger: sectionEl, start: "top top", end: "bottom top" });
+  registerSectionExit(".hero-content", "#section-date-verse");
 }
 
 /**

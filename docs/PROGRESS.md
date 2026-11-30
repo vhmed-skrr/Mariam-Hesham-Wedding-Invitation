@@ -24,6 +24,9 @@
   - Cleaned dead/unmapped files from `assets/` (11 files removed).
   - `verify-assets`: 22 slots — all PASS, zero missing, zero `_private-reference` refs, zero unmapped files.
   - Written `README.md` with beginner-friendly personalization guide and Cloudflare Pages drag-and-drop deployment steps with custom domain instructions.
+  - Section transitions & first-visit pacing: unified `.section-divider` sheet transitions, `js/pacing.js` (`max-height` + `overflow: clip`, `performance.now()` dwell timers, 60s fail-open safety net, `invite_pass_v1` memory), Date scratch-card gate with 10s shimmer hint, and fixed `#scroll-cue` (ADR-015).
+  - Date scratch card typography tuned with card-relative `cqw` tokens (`--fs-datecard-value`, `--fs-datecard-month`, `--fs-datecard-label`) + `vw` fallbacks and resize canvas redraw (`css/tokens.css`, `css/date-verse.css`, `js/sections/date-verse.js`).
+  - Section background palette: per-section `--bg-*` tokens (`#F2ECE4`..`#ECE2D1`), boundary-matched `--divider-from`/`--divider-to` gradients, `color-scheme: light`, dynamic `theme-color` & cue adaptation, verified at 1x/2x DPR and `58 fps` under 4x CPU throttling (ADR-017).
 
 ## Blocked / Open (Owner Action Required)
 - **License Gate**: Owner must choose Option A (direct use of `assets.zip`) or Option B (keep placeholder assets).
@@ -83,3 +86,31 @@
 ### Phase 5: QA + Deploy Readiness — COMPLETE
 - **Deliverables**: Full `verify-assets` pass, QA audit across 4 viewports, Open Graph / Twitter meta, `noindex` robots, favicon, `og-image.webp`, P0/P1 bug fixes, `README.md`.
 - **Acceptance Criteria**: ✅ Zero console errors, ✅ zero `_private-reference/` refs, ✅ all 22 asset slots verified, ✅ PRD ACs confirmed, ✅ deploy guide written.
+
+---
+
+## Section Effects & Pacing Audit (Post-Fix — All WORKS)
+
+| Section | Entrance | Parallax / Float | Divider Above | Exit of Previous | Pacing Lock | Cue |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Hero** | WORKS (`playIntro`) | WORKS (`.hero-backdrop` + florals) | N/A | N/A | WORKS (`3513ms`) | WORKS (`ring`→`arrow`) |
+| **Date cards** | WORKS (stagger + scale) | WORKS (hint parallax) | WORKS | WORKS (Hero exit) | WORKS (3-card gate) | WORKS (`dots`) |
+| **Verse** | WORKS (stagger + scale) | WORKS (pocket + back parallax) | N/A (sub-block) | WORKS (Date exit) | WORKS (`3051ms`) | WORKS (`ring`→`arrow`) |
+| **Countdown** | WORKS (stagger + scale) | WORKS (card + florals) | WORKS | WORKS (Verse exit) | WORKS (`3000ms`) | WORKS (`ring`→`arrow`) |
+| **Venue** | WORKS (stagger + scale) | WORKS (arch + floral) | WORKS | WORKS (Countdown exit) | WORKS (`3000ms`) | WORKS (`ring`→`arrow`) |
+| **Gallery** | WORKS (stagger + scale) | WORKS (stage parallax) | WORKS | WORKS (Venue exit) | WORKS (`3000ms`) | WORKS (`ring`→`arrow`) |
+| **Footer** | WORKS (stagger + scale) | WORKS (ornament parallax) | WORKS | WORKS (Gallery exit) | WORKS (end/`invite_pass_v1`) | WORKS (hidden) |
+
+---
+
+## Section Background Audit (Pre-Palette)
+
+| Section | Current Background | Asset Slot | Opaque Full-Bleed? | Measured Image Dominant / Edges |
+| --- | --- | --- | --- | --- |
+| **Hero** | `#D8D1C6` fallback + image + bottom dissolve | `hero-background` | Yes (`1088x2872`) | Dominant `#F2ECE4`, top `#E8DED1`, bottom `#FEFCFB` |
+| **Date+cards** | `#FFFDFB` (`--color-bg-paper`) | `scratch-coat-*` (tiles only) | No | — |
+| **Verse** | `#FFFDFB` (`--color-bg-paper`) | `lace-envelope-back/front` (RGBA) | No | Lace `#E3D8C7` / `#E6DECF` |
+| **Countdown** | `#FFFDFB` outer + `#FBF8F2` card | `countdown-bg` (inside card, `0.45` opacity) | No (card-only) | Dominant `#F7F2EA`, top `#F8F4EB`, bottom `#F4EEE4` |
+| **Venue** | `#FFFDFB` (`--color-bg-paper`) | `flower-peony` (RGBA) | No | — |
+| **Gallery** | `#FFFDFB` (`--color-bg-paper`) | `album-1..4` (inside polaroids) | No | — |
+| **Footer** | `#FFFDFB` (`--color-bg-paper`) | Inline SVG ornament | No | — |

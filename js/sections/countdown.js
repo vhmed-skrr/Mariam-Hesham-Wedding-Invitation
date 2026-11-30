@@ -1,5 +1,5 @@
 import { qs, resolveAsset } from "../utils/dom.js";
-import { registerScrollReveal } from "../scroll.js";
+import { registerSectionEntrance, registerParallax, registerSectionExit } from "../scroll.js";
 import { buildGoogleCalendarUrl, downloadIcsFile } from "../utils/ics.js";
 
 let tickTimeoutId = null;
@@ -209,9 +209,18 @@ export function init(ctx) {
   document.addEventListener("visibilitychange", onVisibilityChange);
   cleanupFns.push(() => document.removeEventListener("visibilitychange", onVisibilityChange));
 
-  // Smooth scroll-linked entrance
+  // Smooth scroll-linked entrance, parallax, and exit
   const cardEl = qs(".countdown-card", section);
-  registerScrollReveal(cardEl, { y: 20, duration: 1.0, start: "top 86%" });
+  registerSectionEntrance(section, [
+    ".countdown-eyebrow",
+    "#countdown-title",
+    "#countdown-date",
+    "#countdown-timer",
+    "#countdown-subtitle",
+    ".countdown-actions",
+  ]);
+  registerParallax(cardEl, { y: 12, trigger: section });
+  registerSectionExit(cardEl, "#section-venue");
 }
 
 /**

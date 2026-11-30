@@ -1,6 +1,6 @@
 import { qs, resolveAsset, preloadAssetSlots } from "../utils/dom.js";
 import { getGsap } from "../utils/motion.js";
-import { registerScrollReveal } from "../scroll.js";
+import { registerSectionEntrance, registerParallax, registerSectionExit } from "../scroll.js";
 
 const SWIPE_THRESHOLD_PX = 42;
 
@@ -331,10 +331,16 @@ export function init(ctx) {
     });
   }
 
-  // Smooth scroll-linked entrance
-  const headerEl = qs(".gallery-header", section);
-  registerScrollReveal(headerEl, { y: 18, duration: 0.9, start: "top 86%" });
-  registerScrollReveal(stageEl, { y: 22, duration: 1.0, delay: 0.1, start: "top 86%" });
+  // Smooth scroll-linked entrance, parallax, and exit
+  registerSectionEntrance(section, [
+    ".gallery-eyebrow",
+    "#gallery-title",
+    ".gallery-stage",
+    ".gallery-controls",
+    "#gallery-counter",
+  ]);
+  registerParallax(stageEl, { y: 12, trigger: section });
+  registerSectionExit(stageEl, "#section-footer");
 }
 
 /**

@@ -1,5 +1,5 @@
 import { qs, resolveAsset } from "../utils/dom.js";
-import { registerScrollReveal } from "../scroll.js";
+import { registerSectionEntrance, registerParallax, registerSectionExit } from "../scroll.js";
 
 const cleanupFns = [];
 
@@ -84,9 +84,18 @@ export function init(ctx) {
     }
   }
 
-  // Smooth scroll-linked entrance
+  // Smooth scroll-linked entrance, parallax, and exit
   const containerEl = qs(".venue-container", section);
-  registerScrollReveal(containerEl, { y: 20, duration: 1.0, start: "top 86%" });
+  registerSectionEntrance(section, [
+    ".venue-eyebrow",
+    "#venue-title",
+    "#venue-name",
+    "#venue-address",
+    ".venue-arch-wrap",
+    "#venue-directions-btn",
+  ]);
+  registerParallax(".venue-arch-wrap", { y: 12, trigger: section });
+  registerSectionExit(containerEl, "#section-gallery");
 }
 
 /**

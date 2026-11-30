@@ -61,3 +61,9 @@ Then open:
 2. Enter your domain (for example, `amiraandyusuf.com` or `invite.yourdomain.com`).
 3. Follow the prompt to point your domain's DNS (`CNAME` record) to your `.pages.dev` URL (if your domain uses Cloudflare DNS, Cloudflare configures this automatically).
 4. Wait a few minutes for SSL (`https://`) to activate automatically.
+
+## Developer & Testing Query Parameters
+- `?skip=1` — Skips the envelope gate and disables all pacing/scratch locks.
+- `?pace=off` — Keeps the envelope gate but disables first-visit pacing locks.
+- `?reset=1` — Clears first-visit memory (`localStorage` key `invite_pass_v1`) to test first-visit pacing again.
+- `?now=<ISO>` — Overrides the current clock for deterministic countdown testing (e.g. `?now=2026-12-12T18:00:00+02:00`).

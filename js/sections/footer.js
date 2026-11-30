@@ -1,5 +1,5 @@
 import { qs } from "../utils/dom.js";
-import { registerScrollReveal } from "../scroll.js";
+import { registerSectionEntrance, registerParallax } from "../scroll.js";
 
 /**
  * Initializes the invitation Footer.
@@ -17,8 +17,10 @@ export function init(ctx) {
   if (closingEl) closingEl.textContent = footerCfg.closingLine;
   if (namesEl) namesEl.textContent = couple.displayNames;
 
-  const innerEl = qs(".footer-inner", footer);
-  registerScrollReveal(innerEl, { y: 16, duration: 1.0, start: "top 90%" });
+  registerSectionEntrance(footer, [".footer-ornament", "#footer-closing", "#footer-names"], {
+    start: "top 92%",
+  });
+  registerParallax(".footer-ornament", { y: 10, trigger: footer });
 }
 
 /**

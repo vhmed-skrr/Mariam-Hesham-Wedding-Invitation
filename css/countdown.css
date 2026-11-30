@@ -4,7 +4,7 @@
   position: relative;
   width: 100%;
   padding: var(--space-xl) var(--space-sm);
-  background-color: var(--color-bg-paper);
+  background-color: var(--bg-countdown);
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -102,17 +102,18 @@
 }
 
 .countdown-title {
-  font-size: clamp(2.1rem, 8.5vw, 2.7rem);
+  font-size: var(--fs-h2);
   margin-bottom: 10px;
 }
 
 .countdown-date {
   font-family: var(--font-eyebrow);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-ink-muted);
   margin-bottom: 14px;
+  overflow-wrap: anywhere;
 }
 
 .countdown-ornament {
@@ -159,8 +160,8 @@
   justify-content: center;
   min-height: 1.2em;
   font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(1.75rem, 7.2vw, 2.35rem);
+  font-weight: 500;
+  font-size: var(--fs-number);
   line-height: 1.1;
   color: var(--color-ink-primary);
   font-variant-numeric: tabular-nums;
@@ -189,9 +190,9 @@
 .countdown-label {
   margin-top: 6px;
   font-family: var(--font-eyebrow);
-  font-size: 0.5625rem;
+  font-size: var(--fs-small);
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-ink-muted);
 }
@@ -199,7 +200,7 @@
 .countdown-finished {
   display: none;
   font-family: var(--font-script);
-  font-size: clamp(2rem, 8vw, 2.5rem);
+  font-size: var(--fs-h2);
   line-height: 1.2;
   color: var(--color-ink-primary);
   padding: 12px 0;
@@ -216,9 +217,10 @@
 .countdown-subtitle {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
   color: var(--color-ink-muted);
   margin-bottom: 24px;
+  overflow-wrap: anywhere;
 }
 
 .countdown-subtitle.is-hidden {
@@ -239,15 +241,17 @@
   justify-content: center;
   min-width: 196px;
   min-height: 44px;
-  padding: 11px 28px;
+  padding: 12px 28px;
   border-radius: var(--radius-pill);
   background-color: var(--color-ink-primary);
   color: var(--color-bg-paper);
   font-family: var(--font-eyebrow);
-  font-size: 0.6875rem;
+  font-size: var(--fs-button);
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  white-space: normal;
+  text-align: center;
   transition: transform var(--dur-fast) var(--ease-luxury),
     opacity var(--dur-fast) var(--ease-luxury);
 }
@@ -263,13 +267,14 @@
 
 .countdown-gcal-link {
   font-family: var(--font-eyebrow);
-  font-size: 0.625rem;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-small);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-accent-gold-dark);
   text-decoration: none;
   border-bottom: 1px solid rgba(164, 140, 105, 0.45);
   padding-bottom: 2px;
+  white-space: normal;
   transition: opacity var(--dur-fast) var(--ease-luxury);
 }
 

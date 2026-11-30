@@ -4,7 +4,7 @@
   position: relative;
   width: 100%;
   padding: var(--space-lg) var(--space-md) calc(var(--space-xl) + 48px + env(safe-area-inset-bottom, 0px));
-  background-color: var(--color-bg-paper);
+  background-color: var(--bg-footer);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -30,12 +30,14 @@
 .footer-closing {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.15rem;
+  font-size: var(--fs-body);
   color: var(--color-ink-footer);
   margin-bottom: 10px;
+  overflow-wrap: anywhere;
 }
 
 .footer-names {
-  font-size: clamp(2.1rem, 8.5vw, 2.7rem);
+  font-size: var(--fs-display);
   color: var(--color-ink-primary);
+  overflow-wrap: anywhere;
 }

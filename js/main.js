@@ -3,6 +3,7 @@ import { ASSETS_MAP } from "../config/assets.map.js";
 import { createAudioController } from "./audio.js";
 import { refreshScrollTriggers } from "./scroll.js";
 import { prefersReducedMotion } from "./utils/motion.js";
+import * as pacing from "./pacing.js";
 import * as gateSection from "./sections/gate.js";
 import * as heroSection from "./sections/hero.js";
 import * as dateVerseSection from "./sections/date-verse.js";
@@ -59,6 +60,11 @@ function bootstrap() {
     document.body.classList.remove("is-gate-locked");
     audio.showToggle();
     heroSection.playIntro();
+    try {
+      pacing.onGateOpen();
+    } catch {
+      pacing.unlockAll("gate-callback-error");
+    }
     refreshScrollTriggers();
   }
 
@@ -70,6 +76,13 @@ function bootstrap() {
     skipGate,
     audio,
     onGateOpen,
+    onScratchProgress: (revealed, total) => {
+      try {
+        pacing.setScratchProgress(revealed, total);
+      } catch {
+        pacing.unlockAll("scratch-callback-error");
+      }
+    },
   };
 
   heroSection.init(ctx);
@@ -78,7 +91,52 @@ function bootstrap() {
   venueSection.init(ctx);
   gallerySection.init(ctx);
   footerSection.init(ctx);
+  try {
+    pacing.init(ctx);
+  } catch {
+    pacing.unlockAll("init-callback-error");
+  }
   gateSection.init(ctx);
+  initActiveSectionTheme();
+}
+
+function initActiveSectionTheme() {
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const sections = [
+    { id: "hero", el: document.getElementById("section-hero"), color: "#F2ECE4" },
+    { id: "date", el: document.getElementById("date-reveal-block"), color: "#FCF8F0" },
+    { id: "verse", el: document.getElementById("verse-block"), color: "#EFE4D2" },
+    { id: "countdown", el: document.getElementById("section-countdown"), color: "#F6EDE2" },
+    { id: "venue", el: document.getElementById("section-venue"), color: "#EBE6D9" },
+    { id: "gallery", el: document.getElementById("section-gallery"), color: "#FAF5EE" },
+    { id: "footer", el: document.getElementById("section-footer"), color: "#ECE2D1" },
+  ].filter((s) => s.el);
+
+  if (!sections.length || typeof IntersectionObserver !== "function") return;
+
+  const setActive = (item) => {
+    document.body.dataset.activeSection = item.id;
+    if (themeMeta) {
+      themeMeta.setAttribute("content", item.color);
+    }
+  };
+  setActive(sections[0]);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      let best = null;
+      for (const entry of entries) {
+        if (entry.isIntersecting && (!best || entry.intersectionRatio > best.intersectionRatio)) {
+          best = entry;
+        }
+      }
+      if (!best) return;
+      const match = sections.find((s) => s.el === best.target);
+      if (match) setActive(match);
+    },
+    { threshold: [0.35, 0.65] }
+  );
+  sections.forEach((s) => observer.observe(s.el));
 }
 
 if (document.readyState === "loading") {

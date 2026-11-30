@@ -85,3 +85,18 @@ Append-only log of non-trivial architectural and product decisions.
 - **Date**: 2026-11-29
 - **Decision**: Updated `event.isoDateTime` to `"2026-12-12T18:00:00+02:00"`, `event.endIsoDateTime` to `"2026-12-13T00:00:00+02:00"`, `event.yearDisplay` to `"2026"`, `dateReveal.tiles[2].value` to `"2026"`, and `countdown.dateLabel` to `"DECEMBER 12, 2026"` in `config/invitation.config.js`, keeping the existing `18:00:00` ISO time and `timeDisplay`.
 - **Timezone Note**: Explicit `+02:00` offset used (Egypt's DST has already ended by December; Cairo winter = UTC+02:00). Weekday verified as `Saturday` via `Date.toLocaleDateString` (`Africa/Cairo`).
+
+## ADR-015: First-Visit Pacing Lock via `max-height` + `overflow: clip`
+- **Date**: 2026-11-30
+- **Decision**: Implemented first-visit section pacing (`js/pacing.js`) by limiting `#invitation-stage` height (`max-height` + `overflow: clip`) to the bottom of the currently unlocked step, extending it as each dwell timer (`performance.now()` + `requestAnimationFrame`, paused when `document.hidden`) or scratch-card gate completes, and calling `ScrollTrigger.refresh()`.
+- **Why**: Unlike wheel/touch `preventDefault()` or `scrollTo()` locking, `max-height` + `overflow: clip` avoids scroll hijacking, eliminates iOS touch/momentum jitter, preserves free upward scrolling and native scrolling inside tall sections, and does not create a nested scroll container. A 60-second inactivity safety net, `try/catch` fail-open wrappers, and `localStorage` (`invite_pass_v1`) guard ensure a guest is never trapped.
+
+## ADR-016: Paused Entrance Timelines & Inner-Wrapper Section Exits
+- **Date**: 2026-11-30
+- **Decision**: Implemented `registerSectionEntrance`, `registerParallax`, and `registerSectionExit` in `js/scroll.js` using shared `--effect-*` tokens (`tokens.css`). Entrance timelines are created paused and played once when the section enters view; scroll-linked exits (`opacity`/`scale`/`translateY`) target each previous section's inner content wrapper (`.hero-content`, `#date-reveal-block`, `#verse-block`, `.countdown-card`, `.venue-container`, `.gallery-stage`) rather than `<section>`.
+- **Why**: Animating `<section>` directly with `transform` creates a new stacking context that can trap `.section-divider` (`z-index: 5`) shadows underneath; targeting the inner wrapper preserves clean sheet-over-sheet divider shadows while keeping `transform`/`opacity`-only GPU compositing (`will-change: transform, opacity`).
+
+## ADR-017: Harmonious Per-Section Champagne Palette & Dynamic `theme-color`
+- **Date**: 2026-11-30
+- **Decision**: Added per-section background tokens (`--bg-hero` `#F2ECE4` derived from `hero-background.webp`, `--bg-date` `#FCF8F0`, `--bg-verse` `#EFE4D2`, `--bg-countdown` `#F6EDE2`, `--bg-venue` `#EBE6D9`, `--bg-gallery` `#FAF5EE`, `--bg-footer` `#ECE2D1`), boundary-matched `--divider-from`/`--divider-to` gradients, `<meta name="color-scheme" content="light">`, dynamic `<meta name="theme-color">`, `body[data-active-section]` cue adaptation, and lightweight CSS radial vignettes (omitting SVG `<feTurbulence>` which dropped 4x CPU scroll from `58 fps` to `42 fps`).
+- **Why**: Keeps every neighbor distinct (3.5%–8.5% lightness step), passes WCAG AA (`>= 4.5:1` muted/body, `>= 12.7:1` primary), matches iOS overscroll top/bottom colors, and maintains `58 fps` under 4x CPU throttling.

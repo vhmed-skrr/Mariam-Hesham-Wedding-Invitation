@@ -9,7 +9,7 @@
   justify-content: center;
   padding: calc(var(--space-xl) + env(safe-area-inset-top, 0px)) var(--space-md)
     calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
-  background-color: var(--color-bg-hero);
+  background-color: var(--bg-hero);
   overflow: hidden;
   text-align: center;
 }
@@ -36,9 +36,9 @@
   height: 28%;
   background: linear-gradient(
     to bottom,
-    rgba(255, 253, 251, 0) 0%,
-    rgba(255, 253, 251, 0.72) 55%,
-    var(--color-bg-paper) 100%
+    rgba(242, 236, 228, 0) 0%,
+    rgba(242, 236, 228, 0.78) 55%,
+    var(--bg-hero) 100%
   );
   z-index: var(--z-bg-texture);
   pointer-events: none;
@@ -125,8 +125,8 @@
 }
 
 .hero-eyebrow {
-  letter-spacing: 0.26em;
-  line-height: 1.6;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
 }
 
 .hero-names {
@@ -140,15 +140,16 @@
 
 .hero-names__partner {
   font-family: var(--font-script);
-  font-size: clamp(2.65rem, 11.5vw, 3.35rem);
+  font-size: var(--fs-display);
   font-weight: 400;
   line-height: 1.08;
+  overflow-wrap: anywhere;
 }
 
 .hero-names__amp {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.5rem;
+  font-size: var(--fs-h2);
   font-weight: 400;
   color: var(--color-accent-gold);
   line-height: 1;
@@ -161,15 +162,15 @@
   align-items: center;
   gap: var(--space-sm);
   width: 100%;
-  max-width: 280px;
+  max-width: 340px;
   margin: var(--space-xs) 0;
 }
 
 .hero-date-grid__label {
   font-family: var(--font-eyebrow);
-  font-size: 0.72rem;
+  font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.1em;
   color: var(--color-ink-primary);
 }
 
@@ -201,8 +202,8 @@
 
 .hero-date-grid__day {
   font-family: var(--font-serif);
-  font-size: 2.5rem;
-  font-weight: 400;
+  font-size: var(--fs-number);
+  font-weight: 500;
   line-height: 1;
   color: var(--color-ink-primary);
 }
@@ -210,8 +211,9 @@
 .hero-time {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.0625rem;
+  font-size: var(--fs-body);
   color: var(--color-ink-muted);
+  overflow-wrap: anywhere;
 }
 
 .hero-venue {
@@ -219,20 +221,21 @@
   flex-direction: column;
   gap: 2px;
   margin-top: var(--space-xs);
+  overflow-wrap: anywhere;
 }
 
 .hero-venue__name {
   font-family: var(--font-eyebrow);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-ink-primary);
 }
 
 .hero-venue__address {
   font-family: var(--font-serif);
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   color: var(--color-ink-muted);
 }
 
@@ -240,7 +243,7 @@
   margin-top: var(--space-xs);
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.9375rem;
+  font-size: var(--fs-body);
   color: var(--color-ink-muted);
 }
 

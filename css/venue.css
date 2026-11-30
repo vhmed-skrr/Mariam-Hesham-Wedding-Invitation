@@ -4,7 +4,7 @@
   position: relative;
   width: 100%;
   padding: var(--space-lg) var(--space-sm) var(--space-xl);
-  background-color: var(--color-bg-paper);
+  background-color: var(--bg-venue);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -51,26 +51,28 @@
 }
 
 .venue-title {
-  font-size: clamp(2.15rem, 8.5vw, 2.75rem);
+  font-size: var(--fs-h2);
   margin-bottom: 12px;
 }
 
 .venue-name {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: var(--fs-body);
   font-weight: 500;
   line-height: 1.25;
   color: var(--color-ink-primary);
   margin-bottom: 4px;
+  overflow-wrap: anywhere;
 }
 
 .venue-address {
   font-family: var(--font-eyebrow);
-  font-size: 0.6875rem;
-  letter-spacing: 0.2em;
+  font-size: var(--fs-body);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-ink-muted);
   margin-bottom: 24px;
+  overflow-wrap: anywhere;
 }
 
 /* Ornamental Arched Frame */
@@ -152,7 +154,7 @@
 
 .venue-fallback__name {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: var(--fs-body);
   font-weight: 500;
   color: var(--color-ink-primary);
   margin-bottom: 4px;
@@ -160,8 +162,8 @@
 
 .venue-fallback__address {
   font-family: var(--font-eyebrow);
-  font-size: 0.625rem;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-small);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-ink-muted);
   margin-bottom: 14px;
@@ -173,16 +175,18 @@
   justify-content: center;
   min-width: 196px;
   min-height: 44px;
-  padding: 11px 28px;
+  padding: 12px 28px;
   border-radius: var(--radius-pill);
   background-color: var(--color-ink-primary);
   color: var(--color-bg-paper);
   font-family: var(--font-eyebrow);
-  font-size: 0.6875rem;
+  font-size: var(--fs-button);
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
+  white-space: normal;
+  text-align: center;
   transition: transform var(--dur-fast) var(--ease-luxury),
     opacity var(--dur-fast) var(--ease-luxury);
 }

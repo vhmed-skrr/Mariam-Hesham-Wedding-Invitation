@@ -1,559 +1,412 @@
 <!DOCTYPE html>
 <html lang="en" class="is-gate-locked">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
-    <title>Amira &amp; Yusuf — Wedding Invitation</title>
-    <meta
-      name="description"
-      content="You are invited to the wedding of Amira &amp; Yusuf."
-    />
-    <meta name="robots" content="noindex, nofollow" />
 
-    <!-- Open Graph & Twitter Card (WhatsApp / Social Link Preview) -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Amira &amp; Yusuf — Wedding Invitation" />
-    <meta
-      property="og:description"
-      content="You are invited to the wedding of Amira &amp; Yusuf."
-    />
-    <meta property="og:image" content="assets/og-image.webp" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Amira &amp; Yusuf — Wedding Invitation" />
-    <meta
-      name="twitter:description"
-      content="You are invited to the wedding of Amira &amp; Yusuf."
-    />
-    <meta name="twitter:image" content="assets/og-image.webp" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- <title>Amira &amp; Wedding Invitation</title> -->
+  <title>Wedding Invitation</title>
+  <meta name="description" content="You are invited to the wedding of Hesham &amp; Mariam." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#F2ECE4" />
 
-    <!-- Minimal Champagne Seal Favicon -->
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23a48c69'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23fffdfb' stroke-width='1.5' stroke-opacity='0.75'/%3E%3Cpath d='M32 45 C32 45 19 36 19 27 C19 22.5 22.5 19.5 26.5 19.5 C29 19.5 31 21 32 22.8 C33 21 35 19.5 37.5 19.5 C41.5 19.5 45 22.5 45 27 C45 36 32 45 32 45 Z' fill='%23fffdfb'/%3E%3C/svg%3E"
-    />
+  <!-- Open Graph & Twitter Card (WhatsApp / Social Link Preview) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hesham &amp; Mariam — Wedding Invitation" />
+  <meta property="og:description" content="You are invited to the wedding of Hesham &amp; Mariam." />
+  <meta property="og:image" content="assets/og-image.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hesham &amp; Mariam — Wedding Invitation" />
+  <meta name="twitter:description" content="You are invited to the wedding of Hesham &amp; Mariam." />
+  <meta name="twitter:image" content="assets/og-image.webp" />
 
-    <!-- Google Fonts with system fallbacks defined in tokens.css -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap"
-      rel="stylesheet"
-    />
+  <!-- Minimal Champagne Seal Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23a48c69'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23fffdfb' stroke-width='1.5' stroke-opacity='0.75'/%3E%3Cpath d='M32 45 C32 45 19 36 19 27 C19 22.5 22.5 19.5 26.5 19.5 C29 19.5 31 21 32 22.8 C33 21 35 19.5 37.5 19.5 C41.5 19.5 45 22.5 45 27 C45 36 32 45 32 45 Z' fill='%23fffdfb'/%3E%3C/svg%3E" />
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/tokens.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/gate.css" />
-    <link rel="stylesheet" href="css/hero.css" />
-    <link rel="stylesheet" href="css/date-verse.css" />
-    <link rel="stylesheet" href="css/countdown.css" />
-    <link rel="stylesheet" href="css/venue.css" />
-    <link rel="stylesheet" href="css/gallery.css" />
-    <link rel="stylesheet" href="css/footer.css" />
-  </head>
-  <body class="is-gate-locked">
-    <!-- Gate: Envelope Overlay (fixed, 100dvh, highest z-index) -->
-    <div
-      id="envelope-gate"
-      class="gate-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Wedding invitation envelope"
-    >
-      <div class="gate-stage">
-        <div class="gate-back" aria-hidden="true"></div>
+  <!-- Google Fonts with system fallbacks defined in tokens.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap"
+    rel="stylesheet" />
 
-        <img
-          id="gate-flap-left"
-          class="gate-flap gate-flap--left"
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-        />
-        <img
-          id="gate-flap-right"
-          class="gate-flap gate-flap--right"
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-        />
-        <img
-          id="gate-flap-bottom"
-          class="gate-flap gate-flap--bottom"
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-        />
-        <div class="gate-flap-top-perspective" aria-hidden="true">
-          <img
-            id="gate-flap-top"
-            class="gate-flap gate-flap--top"
-            alt=""
-            aria-hidden="true"
-            decoding="async"
-          />
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/gate.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/date-verse.css" />
+  <link rel="stylesheet" href="css/countdown.css" />
+  <link rel="stylesheet" href="css/venue.css" />
+  <link rel="stylesheet" href="css/gallery.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+</head>
+
+<body class="is-gate-locked">
+  <!-- Gate: Envelope Overlay (fixed, 100dvh, highest z-index) -->
+  <div id="envelope-gate" class="gate-overlay" role="dialog" aria-modal="true" aria-label="Wedding invitation envelope">
+    <div class="gate-stage">
+      <div class="gate-back" aria-hidden="true"></div>
+
+      <img id="gate-flap-left" class="gate-flap gate-flap--left" alt="" aria-hidden="true" decoding="async" />
+      <img id="gate-flap-right" class="gate-flap gate-flap--right" alt="" aria-hidden="true" decoding="async" />
+      <img id="gate-flap-bottom" class="gate-flap gate-flap--bottom" alt="" aria-hidden="true" decoding="async" />
+      <div class="gate-flap-top-perspective" aria-hidden="true">
+        <img id="gate-flap-top" class="gate-flap gate-flap--top" alt="" aria-hidden="true" decoding="async" />
+      </div>
+
+      <button id="gate-seal-btn" class="gate-seal-btn" type="button" aria-label="Open invitation">
+        <img id="gate-seal-img" class="gate-seal-img" alt="" aria-hidden="true" decoding="async" />
+      </button>
+
+      <p id="gate-hint" class="gate-hint" aria-hidden="true">Click to open</p>
+    </div>
+  </div>
+
+  <!-- Main Mobile-First Stage -->
+  <main class="invitation-stage" id="invitation-stage">
+    <!-- Section 1: Hero -->
+    <section id="section-hero" class="hero-section" aria-label="Wedding Invitation">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img id="hero-bg-img" class="hero-backdrop__img" alt="" decoding="async" />
+        <div class="hero-backdrop__dissolve"></div>
+      </div>
+
+      <img id="hero-floral-top-left" class="hero-floral hero-floral--top-left" alt="" aria-hidden="true"
+        decoding="async" />
+      <img id="hero-floral-top-right" class="hero-floral hero-floral--top-right" alt="" aria-hidden="true"
+        decoding="async" />
+      <img id="hero-floral-bottom-left" class="hero-floral hero-floral--bottom-left" alt="" aria-hidden="true"
+        decoding="async" />
+      <img id="hero-floral-bottom-right" class="hero-floral hero-floral--bottom-right" alt="" aria-hidden="true"
+        decoding="async" />
+
+      <div class="hero-content">
+        <p id="hero-eyebrow" class="eyebrow hero-eyebrow" data-hero-reveal></p>
+
+        <h1 class="hero-names" data-hero-reveal>
+          <span id="hero-partner-one" class="hero-names__partner"></span>
+          <span id="hero-ampersand" class="hero-names__amp"></span>
+          <span id="hero-partner-two" class="hero-names__partner"></span>
+        </h1>
+
+        <div class="hero-date-grid" data-hero-reveal>
+          <span id="hero-month" class="hero-date-grid__label"></span>
+          <div class="hero-date-grid__day-wrap">
+            <span class="hero-date-grid__rule hero-date-grid__rule--left" aria-hidden="true"></span>
+            <span id="hero-day" class="hero-date-grid__day"></span>
+            <span class="hero-date-grid__rule hero-date-grid__rule--right" aria-hidden="true"></span>
+          </div>
+          <span id="hero-year" class="hero-date-grid__label"></span>
         </div>
 
-        <button
-          id="gate-seal-btn"
-          class="gate-seal-btn"
-          type="button"
-          aria-label="Open invitation"
-        >
-          <img
-            id="gate-seal-img"
-            class="gate-seal-img"
-            alt=""
-            aria-hidden="true"
-            decoding="async"
-          />
-        </button>
+        <p id="hero-time" class="hero-time" data-hero-reveal></p>
 
-        <p id="gate-hint" class="gate-hint" aria-hidden="true">Click to open</p>
+        <div class="hero-venue" data-hero-reveal>
+          <p id="hero-venue-name" class="hero-venue__name"></p>
+          <p id="hero-venue-address" class="hero-venue__address"></p>
+        </div>
+
+        <p id="hero-dresscode" class="hero-dresscode" data-hero-reveal></p>
       </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <svg class="section-divider__svg" viewBox="0 0 220 24">
+        <path d="M8 12 Q32 4 56 12 T96 12" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.5" />
+        <path d="M124 12 Q148 4 172 12 T212 12" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.5" />
+        <path d="M110 4 C113 8 113 16 110 20 C107 16 107 8 110 4 Z" fill="currentColor" opacity="0.85" />
+        <path d="M102 12 C106 9 114 9 118 12 C114 15 106 15 102 12 Z" fill="currentColor" opacity="0.6" />
+        <circle cx="94" cy="12" r="1.6" fill="currentColor" opacity="0.7" />
+        <circle cx="126" cy="12" r="1.6" fill="currentColor" opacity="0.7" />
+      </svg>
     </div>
 
-    <!-- Main Mobile-First Stage -->
-    <main class="invitation-stage" id="invitation-stage">
-      <!-- Section 1: Hero -->
-      <section id="section-hero" class="hero-section" aria-label="Wedding Invitation">
-        <div class="hero-backdrop" aria-hidden="true">
-          <img
-            id="hero-bg-img"
-            class="hero-backdrop__img"
-            alt=""
-            decoding="async"
-          />
-          <div class="hero-backdrop__dissolve"></div>
-        </div>
+    <!-- Section 2: Date Reveal & Quran Verse -->
+    <section id="section-date-verse" class="date-verse-section" aria-label="Date Reveal and Quran Verse">
+      <div id="date-reveal-block" class="date-reveal-block">
+        <h2 id="date-reveal-title" class="script-title date-reveal__title"></h2>
+        <p id="date-reveal-hint" class="date-reveal__hint"></p>
 
-        <img
-          id="hero-floral-top-left"
-          class="hero-floral hero-floral--top-left"
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-        />
-        <img
-          id="hero-floral-top-right"
-          class="hero-floral hero-floral--top-right"
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-        />
-        <img
-          id="hero-floral-bottom-left"
-          class="hero-floral hero-floral--bottom-left"
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-        />
-        <img
-          id="hero-floral-bottom-right"
-          class="hero-floral hero-floral--bottom-right"
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-        />
-
-        <div class="hero-content">
-          <p id="hero-eyebrow" class="eyebrow hero-eyebrow" data-hero-reveal></p>
-
-          <h1 class="hero-names" data-hero-reveal>
-            <span id="hero-partner-one" class="hero-names__partner"></span>
-            <span id="hero-ampersand" class="hero-names__amp"></span>
-            <span id="hero-partner-two" class="hero-names__partner"></span>
-          </h1>
-
-          <div class="hero-date-grid" data-hero-reveal>
-            <span id="hero-month" class="hero-date-grid__label"></span>
-            <div class="hero-date-grid__day-wrap">
-              <span class="hero-date-grid__rule hero-date-grid__rule--left" aria-hidden="true"></span>
-              <span id="hero-day" class="hero-date-grid__day"></span>
-              <span class="hero-date-grid__rule hero-date-grid__rule--right" aria-hidden="true"></span>
+        <div class="scratch-grid">
+          <div class="scratch-tile-wrap">
+            <div class="scratch-tile">
+              <span class="scratch-tile__value"></span>
+              <canvas class="scratch-tile__canvas" aria-label="Scratch to reveal Day"></canvas>
+              <span class="scratch-tile__sparkle" aria-hidden="true"></span>
             </div>
-            <span id="hero-year" class="hero-date-grid__label"></span>
+            <button type="button" class="scratch-tile__fallback">Reveal</button>
           </div>
 
-          <p id="hero-time" class="hero-time" data-hero-reveal></p>
-
-          <div class="hero-venue" data-hero-reveal>
-            <p id="hero-venue-name" class="hero-venue__name"></p>
-            <p id="hero-venue-address" class="hero-venue__address"></p>
+          <div class="scratch-tile-wrap">
+            <div class="scratch-tile">
+              <span class="scratch-tile__value"></span>
+              <canvas class="scratch-tile__canvas" aria-label="Scratch to reveal Month"></canvas>
+              <span class="scratch-tile__sparkle" aria-hidden="true"></span>
+            </div>
+            <button type="button" class="scratch-tile__fallback">Reveal</button>
           </div>
 
-          <p id="hero-dresscode" class="hero-dresscode" data-hero-reveal></p>
-        </div>
-      </section>
-
-      <!-- Section 2: Date Reveal & Quran Verse -->
-      <section
-        id="section-date-verse"
-        class="date-verse-section"
-        aria-label="Date Reveal and Quran Verse"
-      >
-        <div class="date-reveal-block">
-          <h2 id="date-reveal-title" class="script-title date-reveal__title"></h2>
-          <p id="date-reveal-hint" class="date-reveal__hint"></p>
-
-          <div class="scratch-grid">
-            <div class="scratch-tile-wrap">
-              <div class="scratch-tile">
-                <span class="scratch-tile__value"></span>
-                <canvas class="scratch-tile__canvas" aria-label="Scratch to reveal Day"></canvas>
-                <span class="scratch-tile__sparkle" aria-hidden="true"></span>
-              </div>
-              <button type="button" class="scratch-tile__fallback">Reveal</button>
+          <div class="scratch-tile-wrap">
+            <div class="scratch-tile">
+              <span class="scratch-tile__value"></span>
+              <canvas class="scratch-tile__canvas" aria-label="Scratch to reveal Year"></canvas>
+              <span class="scratch-tile__sparkle" aria-hidden="true"></span>
             </div>
-
-            <div class="scratch-tile-wrap">
-              <div class="scratch-tile">
-                <span class="scratch-tile__value"></span>
-                <canvas class="scratch-tile__canvas" aria-label="Scratch to reveal Month"></canvas>
-                <span class="scratch-tile__sparkle" aria-hidden="true"></span>
-              </div>
-              <button type="button" class="scratch-tile__fallback">Reveal</button>
-            </div>
-
-            <div class="scratch-tile-wrap">
-              <div class="scratch-tile">
-                <span class="scratch-tile__value"></span>
-                <canvas class="scratch-tile__canvas" aria-label="Scratch to reveal Year"></canvas>
-                <span class="scratch-tile__sparkle" aria-hidden="true"></span>
-              </div>
-              <button type="button" class="scratch-tile__fallback">Reveal</button>
-            </div>
-          </div>
-
-          <p
-            id="date-reveal-unlocked"
-            class="date-reveal__unlocked"
-            aria-live="polite"
-          ></p>
-        </div>
-
-        <div id="verse-block" class="verse-block">
-          <div id="verse-envelope" class="verse-envelope">
-            <img
-              id="verse-envelope-back"
-              class="verse-envelope__back"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-            />
-
-            <article id="verse-card" class="verse-card" dir="rtl" lang="ar" aria-label="Quranic verse">
-              <svg class="verse-card__ornament" viewBox="0 0 80 14" aria-hidden="true">
-                <line x1="0" y1="7" x2="31" y2="7" stroke="currentColor" stroke-width="1" opacity="0.6" />
-                <polygon points="40,1 46,7 40,13 34,7" fill="currentColor" />
-                <line x1="49" y1="7" x2="80" y2="7" stroke="currentColor" stroke-width="1" opacity="0.6" />
-              </svg>
-
-              <p id="verse-bismillah" class="verse-card__bismillah" dir="rtl" lang="ar"></p>
-
-              <p class="verse-card__text" dir="rtl" lang="ar">
-                <span class="verse-card__brackets" aria-hidden="true">﴿</span>
-                <span id="verse-text"></span>
-                <span class="verse-card__brackets" aria-hidden="true">﴾</span>
-              </p>
-
-              <p id="verse-reference" class="verse-card__ref" dir="rtl" lang="ar"></p>
-            </article>
-
-            <img
-              id="verse-envelope-front"
-              class="verse-envelope__front"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-            />
+            <button type="button" class="scratch-tile__fallback">Reveal</button>
           </div>
         </div>
-      </section>
 
-      <div class="section-divider" aria-hidden="true">
-        <svg class="section-divider__svg" viewBox="0 0 132 14">
-          <line x1="0" y1="7" x2="54" y2="7" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
-          <polygon points="66,2 71,7 66,12 61,7" fill="currentColor" />
-          <line x1="78" y1="7" x2="132" y2="7" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
-        </svg>
+        <p id="date-reveal-unlocked" class="date-reveal__unlocked" aria-live="polite"></p>
       </div>
 
-      <!-- Section 3: Countdown & Save the Date -->
-      <section
-        id="section-countdown"
-        class="countdown-section"
-        aria-label="Wedding Countdown"
-      >
-        <img
-          id="countdown-floral-left"
-          class="countdown-floral countdown-floral--left"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          id="countdown-floral-right"
-          class="countdown-floral countdown-floral--right"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-        />
+      <div id="verse-block" class="verse-block">
+        <div id="verse-envelope" class="verse-envelope">
+          <img id="verse-envelope-back" class="verse-envelope__back" alt="" aria-hidden="true" loading="lazy"
+            decoding="async" />
 
-        <div class="countdown-card">
-          <img
-            id="countdown-bg-img"
-            class="countdown-card__bg"
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-          />
-
-          <div class="countdown-card__inner">
-            <p id="countdown-eyebrow" class="eyebrow countdown-eyebrow"></p>
-            <h2 id="countdown-title" class="script-title countdown-title"></h2>
-            <p id="countdown-date" class="countdown-date"></p>
-
-            <svg class="countdown-ornament" viewBox="0 0 80 14" aria-hidden="true">
+          <article id="verse-card" class="verse-card" dir="rtl" lang="ar" aria-label="Quranic verse">
+            <svg class="verse-card__ornament" viewBox="0 0 80 14" aria-hidden="true">
               <line x1="0" y1="7" x2="31" y2="7" stroke="currentColor" stroke-width="1" opacity="0.6" />
               <polygon points="40,1 46,7 40,13 34,7" fill="currentColor" />
               <line x1="49" y1="7" x2="80" y2="7" stroke="currentColor" stroke-width="1" opacity="0.6" />
             </svg>
 
-            <div
-              id="countdown-timer"
-              class="countdown-timer"
-              role="timer"
-              aria-label="Time remaining until the wedding"
-            >
-              <div class="countdown-grid">
-                <div class="countdown-unit">
-                  <span id="countdown-days" class="countdown-value"></span>
-                  <span class="countdown-label">Days</span>
-                </div>
-                <div class="countdown-unit">
-                  <span id="countdown-hours" class="countdown-value"></span>
-                  <span class="countdown-label">Hours</span>
-                </div>
-                <div class="countdown-unit">
-                  <span id="countdown-minutes" class="countdown-value"></span>
-                  <span class="countdown-label">Minutes</span>
-                </div>
-                <div class="countdown-unit">
-                  <span id="countdown-seconds" class="countdown-value"></span>
-                  <span class="countdown-label">Seconds</span>
-                </div>
-              </div>
-              <p class="countdown-finished">Today we say 'I do'</p>
-            </div>
+            <p id="verse-bismillah" class="verse-card__bismillah" dir="rtl" lang="ar"></p>
 
-            <p id="countdown-subtitle" class="countdown-subtitle"></p>
+            <p class="verse-card__text" dir="rtl" lang="ar">
+              <span class="verse-card__brackets" aria-hidden="true">﴿</span>
+              <span id="verse-text"></span>
+              <span class="verse-card__brackets" aria-hidden="true">﴾</span>
+            </p>
 
-            <div class="countdown-actions">
-              <button id="countdown-save-btn" class="countdown-cta" type="button"></button>
-              <a
-                id="countdown-gcal-link"
-                class="countdown-gcal-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Add to Google Calendar
-              </a>
-            </div>
-          </div>
+            <p id="verse-reference" class="verse-card__ref" dir="rtl" lang="ar"></p>
+          </article>
+
+          <img id="verse-envelope-front" class="verse-envelope__front" alt="" aria-hidden="true" loading="lazy"
+            decoding="async" />
         </div>
-      </section>
-
-      <div class="section-divider" aria-hidden="true">
-        <svg class="section-divider__svg" viewBox="0 0 132 14">
-          <line x1="0" y1="7" x2="54" y2="7" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
-          <polygon points="66,2 71,7 66,12 61,7" fill="currentColor" />
-          <line x1="78" y1="7" x2="132" y2="7" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
-        </svg>
       </div>
+    </section>
 
-      <!-- Section 4: Wedding Venue -->
-      <section
-        id="section-venue"
-        class="venue-section"
-        aria-label="Wedding Venue"
-      >
-            <img
-              id="venue-floral-peony"
-              class="venue-floral"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-            />
+    <div class="section-divider" aria-hidden="true">
+      <svg class="section-divider__svg" viewBox="0 0 220 24">
+        <path d="M8 12 Q32 4 56 12 T96 12" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.5" />
+        <path d="M124 12 Q148 4 172 12 T212 12" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.5" />
+        <path d="M110 4 C113 8 113 16 110 20 C107 16 107 8 110 4 Z" fill="currentColor" opacity="0.85" />
+        <path d="M102 12 C106 9 114 9 118 12 C114 15 106 15 102 12 Z" fill="currentColor" opacity="0.6" />
+        <circle cx="94" cy="12" r="1.6" fill="currentColor" opacity="0.7" />
+        <circle cx="126" cy="12" r="1.6" fill="currentColor" opacity="0.7" />
+      </svg>
+    </div>
 
-        <div class="venue-container">
-          <p id="venue-eyebrow" class="eyebrow venue-eyebrow"></p>
-          <h2 id="venue-title" class="script-title venue-title"></h2>
-          <p id="venue-name" class="venue-name"></p>
-          <p id="venue-address" class="venue-address"></p>
+    <!-- Section 3: Countdown & Save the Date -->
+    <section id="section-countdown" class="countdown-section" aria-label="Wedding Countdown">
+      <img id="countdown-floral-left" class="countdown-floral countdown-floral--left" alt="" aria-hidden="true"
+        loading="lazy" decoding="async" />
+      <img id="countdown-floral-right" class="countdown-floral countdown-floral--right" alt="" aria-hidden="true"
+        loading="lazy" decoding="async" />
 
-          <div class="venue-arch-wrap">
-            <div id="venue-arch" class="venue-arch">
-              <iframe
-                id="venue-map-iframe"
-                class="venue-map-frame"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-              ></iframe>
+      <div class="countdown-card">
+        <img id="countdown-bg-img" class="countdown-card__bg" alt="" aria-hidden="true" loading="lazy"
+          decoding="async" />
 
-              <div id="venue-fallback" class="venue-fallback" aria-hidden="true" inert>
-                <svg class="venue-fallback__pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" />
-                  <circle cx="12" cy="10" r="2.2" />
-                </svg>
-                <p id="venue-fallback-name" class="venue-fallback__name"></p>
-                <p id="venue-fallback-address" class="venue-fallback__address"></p>
-                <a
-                  id="venue-fallback-directions-btn"
-                  class="venue-cta"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                ></a>
-              </div>
-            </div>
-          </div>
+        <div class="countdown-card__inner">
+          <p id="countdown-eyebrow" class="eyebrow countdown-eyebrow"></p>
+          <h2 id="countdown-title" class="script-title countdown-title"></h2>
+          <p id="countdown-date" class="countdown-date"></p>
 
-          <a
-            id="venue-directions-btn"
-            class="venue-cta"
-            target="_blank"
-            rel="noopener noreferrer"
-          ></a>
-        </div>
-      </section>
-
-      <div class="section-divider" aria-hidden="true">
-        <svg class="section-divider__svg" viewBox="0 0 132 14">
-          <line x1="0" y1="7" x2="54" y2="7" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
-          <polygon points="66,2 71,7 66,12 61,7" fill="currentColor" />
-          <line x1="78" y1="7" x2="132" y2="7" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
-        </svg>
-      </div>
-
-      <!-- Section 5: Our Memories (Gallery) -->
-      <section
-        id="section-gallery"
-        class="gallery-section"
-        aria-label="Our Memories Photo Gallery"
-      >
-        <div class="gallery-header">
-          <p id="gallery-eyebrow" class="eyebrow gallery-eyebrow"></p>
-          <h2 id="gallery-title" class="script-title gallery-title"></h2>
-        </div>
-
-        <div
-          id="gallery-stage"
-          class="gallery-stage"
-          tabindex="0"
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Couple photo album"
-        >
-          <div id="gallery-track" class="gallery-track"></div>
-        </div>
-
-        <div class="gallery-controls">
-          <button
-            id="gallery-prev-btn"
-            class="gallery-nav-btn"
-            type="button"
-            aria-label="Previous photo"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <polyline points="15 18 9 12 15 6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-
-          <div id="gallery-dots" class="gallery-dots" role="group" aria-label="Choose a photo"></div>
-
-          <button
-            id="gallery-next-btn"
-            class="gallery-nav-btn"
-            type="button"
-            aria-label="Next photo"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-        </div>
-
-        <p id="gallery-counter" class="gallery-counter" aria-live="polite"></p>
-      </section>
-
-      <div class="section-divider" aria-hidden="true">
-        <svg class="section-divider__svg" viewBox="0 0 132 14">
-          <line x1="0" y1="7" x2="54" y2="7" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
-          <polygon points="66,2 71,7 66,12 61,7" fill="currentColor" />
-          <line x1="78" y1="7" x2="132" y2="7" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
-        </svg>
-      </div>
-
-      <!-- Footer -->
-      <footer id="section-footer" class="invitation-footer">
-        <div class="footer-inner">
-          <svg class="footer-ornament" viewBox="0 0 64 36" fill="none" aria-hidden="true">
-            <path d="M10 24 C18 24, 24 18, 28 14" stroke="currentColor" stroke-width="1" opacity="0.7" />
-            <path d="M54 24 C46 24, 40 18, 36 14" stroke="currentColor" stroke-width="1" opacity="0.7" />
-            <path d="M32 28 C32 28, 23 21.5, 23 15.5 C23 12.2, 25.6 10, 28.4 10 C30.2 10, 31.4 11, 32 12.2 C32.6 11, 33.8 10, 35.6 10 C38.4 10, 41 12.2, 41 15.5 C41 21.5, 32 28, 32 28 Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.14" />
+          <svg class="countdown-ornament" viewBox="0 0 80 14" aria-hidden="true">
+            <line x1="0" y1="7" x2="31" y2="7" stroke="currentColor" stroke-width="1" opacity="0.6" />
+            <polygon points="40,1 46,7 40,13 34,7" fill="currentColor" />
+            <line x1="49" y1="7" x2="80" y2="7" stroke="currentColor" stroke-width="1" opacity="0.6" />
           </svg>
-          <p id="footer-closing" class="footer-closing"></p>
-          <p id="footer-names" class="script-title footer-names"></p>
+
+          <div id="countdown-timer" class="countdown-timer" role="timer" aria-label="Time remaining until the wedding">
+            <div class="countdown-grid">
+              <div class="countdown-unit">
+                <span id="countdown-days" class="countdown-value"></span>
+                <span class="countdown-label">Days</span>
+              </div>
+              <div class="countdown-unit">
+                <span id="countdown-hours" class="countdown-value"></span>
+                <span class="countdown-label">Hours</span>
+              </div>
+              <div class="countdown-unit">
+                <span id="countdown-minutes" class="countdown-value"></span>
+                <span class="countdown-label">Minutes</span>
+              </div>
+              <div class="countdown-unit">
+                <span id="countdown-seconds" class="countdown-value"></span>
+                <span class="countdown-label">Seconds</span>
+              </div>
+            </div>
+            <p class="countdown-finished">Today we say 'I do'</p>
+          </div>
+
+          <p id="countdown-subtitle" class="countdown-subtitle"></p>
+
+          <div class="countdown-actions">
+            <button id="countdown-save-btn" class="countdown-cta" type="button"></button>
+            <a id="countdown-gcal-link" class="countdown-gcal-link" target="_blank" rel="noopener noreferrer">
+              Add to Google Calendar
+            </a>
+          </div>
         </div>
-      </footer>
-    </main>
+      </div>
+    </section>
 
-    <!-- Floating Audio Control (hidden until gate opens) -->
-    <button
-      id="audio-toggle"
-      class="audio-toggle"
-      type="button"
-      aria-label="Play background music"
-      aria-pressed="false"
-      aria-hidden="true"
-      tabindex="-1"
-    >
-      <svg
-        class="audio-toggle__icon audio-toggle__icon--playing"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path
-          d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM3 9v6h4l5 5V4L7 9H3z"
-        />
+    <div class="section-divider" aria-hidden="true">
+      <svg class="section-divider__svg" viewBox="0 0 220 24">
+        <path d="M8 12 Q32 4 56 12 T96 12" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.5" />
+        <path d="M124 12 Q148 4 172 12 T212 12" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.5" />
+        <path d="M110 4 C113 8 113 16 110 20 C107 16 107 8 110 4 Z" fill="currentColor" opacity="0.85" />
+        <path d="M102 12 C106 9 114 9 118 12 C114 15 106 15 102 12 Z" fill="currentColor" opacity="0.6" />
+        <circle cx="94" cy="12" r="1.6" fill="currentColor" opacity="0.7" />
+        <circle cx="126" cy="12" r="1.6" fill="currentColor" opacity="0.7" />
       </svg>
-      <svg
-        class="audio-toggle__icon audio-toggle__icon--muted"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path
-          d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"
-        />
-      </svg>
-    </button>
+    </div>
 
-    <!-- Local Vendored GSAP + ScrollTrigger (pinned v3.12.5) -->
-    <script src="vendor/gsap/gsap.min.js" defer></script>
-    <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
-    <script type="module" src="js/main.js"></script>
-  </body>
+    <!-- Section 4: Wedding Venue -->
+    <section id="section-venue" class="venue-section" aria-label="Wedding Venue">
+      <img id="venue-floral-peony" class="venue-floral" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+
+      <div class="venue-container">
+        <p id="venue-eyebrow" class="eyebrow venue-eyebrow"></p>
+        <h2 id="venue-title" class="script-title venue-title"></h2>
+        <p id="venue-name" class="venue-name"></p>
+        <p id="venue-address" class="venue-address"></p>
+
+        <div class="venue-arch-wrap">
+          <div id="venue-arch" class="venue-arch">
+            <iframe id="venue-map-iframe" class="venue-map-frame" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+            <div id="venue-fallback" class="venue-fallback" aria-hidden="true" inert>
+              <svg class="venue-fallback__pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+                <circle cx="12" cy="10" r="2.2" />
+              </svg>
+              <p id="venue-fallback-name" class="venue-fallback__name"></p>
+              <p id="venue-fallback-address" class="venue-fallback__address"></p>
+              <a id="venue-fallback-directions-btn" class="venue-cta" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+          </div>
+        </div>
+
+        <a id="venue-directions-btn" class="venue-cta" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <svg class="section-divider__svg" viewBox="0 0 220 24">
+        <path d="M8 12 Q32 4 56 12 T96 12" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.5" />
+        <path d="M124 12 Q148 4 172 12 T212 12" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.5" />
+        <path d="M110 4 C113 8 113 16 110 20 C107 16 107 8 110 4 Z" fill="currentColor" opacity="0.85" />
+        <path d="M102 12 C106 9 114 9 118 12 C114 15 106 15 102 12 Z" fill="currentColor" opacity="0.6" />
+        <circle cx="94" cy="12" r="1.6" fill="currentColor" opacity="0.7" />
+        <circle cx="126" cy="12" r="1.6" fill="currentColor" opacity="0.7" />
+      </svg>
+    </div>
+
+    <!-- Section 5: Our Memories (Gallery) -->
+    <section id="section-gallery" class="gallery-section" aria-label="Our Memories Photo Gallery">
+      <div class="gallery-header">
+        <p id="gallery-eyebrow" class="eyebrow gallery-eyebrow"></p>
+        <h2 id="gallery-title" class="script-title gallery-title"></h2>
+      </div>
+
+      <div id="gallery-stage" class="gallery-stage" tabindex="0" role="region" aria-roledescription="carousel"
+        aria-label="Couple photo album">
+        <div id="gallery-track" class="gallery-track"></div>
+      </div>
+
+      <div class="gallery-controls">
+        <button id="gallery-prev-btn" class="gallery-nav-btn" type="button" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div id="gallery-dots" class="gallery-dots" role="group" aria-label="Choose a photo"></div>
+
+        <button id="gallery-next-btn" class="gallery-nav-btn" type="button" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="gallery-counter" class="gallery-counter" aria-live="polite"></p>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <svg class="section-divider__svg" viewBox="0 0 220 24">
+        <path d="M8 12 Q32 4 56 12 T96 12" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.5" />
+        <path d="M124 12 Q148 4 172 12 T212 12" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.5" />
+        <path d="M110 4 C113 8 113 16 110 20 C107 16 107 8 110 4 Z" fill="currentColor" opacity="0.85" />
+        <path d="M102 12 C106 9 114 9 118 12 C114 15 106 15 102 12 Z" fill="currentColor" opacity="0.6" />
+        <circle cx="94" cy="12" r="1.6" fill="currentColor" opacity="0.7" />
+        <circle cx="126" cy="12" r="1.6" fill="currentColor" opacity="0.7" />
+      </svg>
+    </div>
+
+    <!-- Footer -->
+    <footer id="section-footer" class="invitation-footer">
+      <div class="footer-inner">
+        <svg class="footer-ornament" viewBox="0 0 64 36" fill="none" aria-hidden="true">
+          <path d="M10 24 C18 24, 24 18, 28 14" stroke="currentColor" stroke-width="1" opacity="0.7" />
+          <path d="M54 24 C46 24, 40 18, 36 14" stroke="currentColor" stroke-width="1" opacity="0.7" />
+          <path
+            d="M32 28 C32 28, 23 21.5, 23 15.5 C23 12.2, 25.6 10, 28.4 10 C30.2 10, 31.4 11, 32 12.2 C32.6 11, 33.8 10, 35.6 10 C38.4 10, 41 12.2, 41 15.5 C41 21.5, 32 28, 32 28 Z"
+            stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.14" />
+        </svg>
+        <p id="footer-closing" class="footer-closing"></p>
+        <p id="footer-names" class="script-title footer-names"></p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Audio Control (hidden until gate opens) -->
+  <button id="audio-toggle" class="audio-toggle" type="button" aria-label="Play background music" aria-pressed="false"
+    aria-hidden="true" tabindex="-1">
+    <svg class="audio-toggle__icon audio-toggle__icon--playing" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM3 9v6h4l5 5V4L7 9H3z" />
+    </svg>
+    <svg class="audio-toggle__icon audio-toggle__icon--muted" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
+    </svg>
+  </button>
+
+  <!-- Subtle First-Visit Scroll Cue -->
+  <div id="scroll-cue" class="scroll-cue is-hidden" data-cue-state="ring" data-dots-filled="0" aria-hidden="true">
+    <svg class="scroll-cue__ring" viewBox="0 0 36 36">
+      <circle class="scroll-cue__track" cx="18" cy="18" r="13" />
+      <circle class="scroll-cue__progress" cx="18" cy="18" r="13" />
+    </svg>
+    <div class="scroll-cue__dots">
+      <span class="scroll-cue__dot"></span>
+      <span class="scroll-cue__dot"></span>
+      <span class="scroll-cue__dot"></span>
+    </div>
+    <svg class="scroll-cue__arrow" viewBox="0 0 20 20">
+      <path d="M5 7.5 L10 12.5 L15 7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <!-- Local Vendored GSAP + ScrollTrigger (pinned v3.12.5) -->
+  <script src="vendor/gsap/gsap.min.js" defer></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+
 </html>

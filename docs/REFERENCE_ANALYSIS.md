@@ -67,3 +67,8 @@ Reverse-engineered from `https://mithaq-invitation.com/preview-sample/champagne-
 ## 7. Footer & Floating Audio Control
 - **Footer**: Centered closing line ("Hope to see you there!"), couple names, and optional small heart ornament.
 - **Floating Audio Button**: Fixed bottom-right (`20px` + safe-area inset), `60x60px` circular champagne-gold gradient button toggling background audio.
+
+## Section transitions
+- Headless inspection of the live reference (`https://mithaq-invitation.com/preview-sample/champagne-lace`) returned only a `158px` `.container` element (no section boundaries exposed), so we apply the unified layered-sheet fallback:
+  - Every section boundary uses a single reusable `.section-divider` mechanism (`--divider-height: 44px`, `--divider-overlap: -18px`, `--divider-shadow: 0 -10px 28px rgba(43, 28, 19, 0.065)`, `--divider-gradient`) with an original lace/floral SVG ornament so each incoming section reads as a soft paper sheet overlapping the previous one.
+  - Section entrances animate only `transform` (`translateY`) and `opacity` via `registerScrollReveal` (`duration: 0.9–1.0s`, `ease: "power2.out"`).

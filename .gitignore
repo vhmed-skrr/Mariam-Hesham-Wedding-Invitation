@@ -14,3 +14,4 @@ desktop.ini
 # Local test/temp artifacts
 tmp/
 *.log
+docs/evidence/
