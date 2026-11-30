@@ -100,3 +100,13 @@ Append-only log of non-trivial architectural and product decisions.
 - **Date**: 2026-11-30
 - **Decision**: Added per-section background tokens (`--bg-hero` `#F2ECE4` derived from `hero-background.webp`, `--bg-date` `#FCF8F0`, `--bg-verse` `#EFE4D2`, `--bg-countdown` `#F6EDE2`, `--bg-venue` `#EBE6D9`, `--bg-gallery` `#FAF5EE`, `--bg-footer` `#ECE2D1`), boundary-matched `--divider-from`/`--divider-to` gradients, `<meta name="color-scheme" content="light">`, dynamic `<meta name="theme-color">`, `body[data-active-section]` cue adaptation, and lightweight CSS radial vignettes (omitting SVG `<feTurbulence>` which dropped 4x CPU scroll from `58 fps` to `42 fps`).
 - **Why**: Keeps every neighbor distinct (3.5%–8.5% lightness step), passes WCAG AA (`>= 4.5:1` muted/body, `>= 12.7:1` primary), matches iOS overscroll top/bottom colors, and maintains `58 fps` under 4x CPU throttling.
+
+## ADR-018: Stateless Site — Reversal of ADR-015 First-Visit Memory
+- **Date**: 2026-11-30
+- **Decision**: **REVERSED** the `localStorage` (`invite_pass_v1`) and `firstVisitOnly` returning-guest bypass from ADR-015, as well as `?reset=1`. Added one-time legacy `removeItem("invite_pass_v1")` cleanup on load (without reading it), `history.scrollRestoration = "manual"` + `window.scrollTo(0, 0)`, and `vercel.json` (`Cache-Control: public, max-age=0, must-revalidate` for HTML/JS/CSS/config; immutable for `/assets/*` and `/vendor/*`).
+- **Why**: Remembering `invite_pass_v1` caused returning visits to skip pacing/cues, and `scrollRestoration = "auto"` could fire `once: true` ScrollTrigger entrances mid-page on reload. Every open/reload now starts identically at the closed envelope gate with all effects and pacing active in memory only.
+
+## ADR-019: Deploy Isolation (`scripts/prepare-deploy.mjs` -> `dist/`) & `X-Robots-Tag`
+- **Date**: 2026-11-30
+- **Decision**: Added `scripts/prepare-deploy.mjs` (zero-dependency Node script) to build `dist/` from an explicit allow-list (`index.html`, `css/`, `js/`, `config/`, `assets/`, `vendor/`), configured `vercel.json` with `buildCommand: "node scripts/prepare-deploy.mjs"`, `outputDirectory: "dist"`, and `X-Robots-Tag: noindex, nofollow` on all routes, and added `dist/` to `.gitignore`.
+- **Why**: Serving the repository root directly exposed `/docs/PROGRESS.md`, `/AGENTS.md`, `/CLAUDE.md`, `/.claude/`, `/README.md`, and `/docs/evidence/` (HTTP 200). Isolating the deploy output in `dist/` ensures all internal docs, scripts, and reference/original folders return 404 in production.

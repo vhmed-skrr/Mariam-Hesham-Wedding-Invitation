@@ -64,6 +64,5 @@ Then open:
 
 ## Developer & Testing Query Parameters
 - `?skip=1` — Skips the envelope gate and disables all pacing/scratch locks.
-- `?pace=off` — Keeps the envelope gate but disables first-visit pacing locks.
-- `?reset=1` — Clears first-visit memory (`localStorage` key `invite_pass_v1`) to test first-visit pacing again.
+- `?pace=off` — Keeps the envelope gate but disables pacing locks.
 - `?now=<ISO>` — Overrides the current clock for deterministic countdown testing (e.g. `?now=2026-12-12T18:00:00+02:00`).

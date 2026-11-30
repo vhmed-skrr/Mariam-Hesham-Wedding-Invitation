@@ -80,7 +80,6 @@ export const INVITATION_CONFIG = {
   },
   pacing: {
     enabled: true,
-    firstVisitOnly: true,
     showCue: true,
     reducedMotionDwellMs: 1500,
     dwellMs: {

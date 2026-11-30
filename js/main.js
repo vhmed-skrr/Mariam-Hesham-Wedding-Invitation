@@ -28,7 +28,26 @@ function resolveNow(params) {
   return new Date();
 }
 
+function cleanupLegacyStorage() {
+  try {
+    window.localStorage?.removeItem("invite_pass_v1");
+  } catch {
+    // Ignore when storage is blocked
+  }
+  try {
+    window.sessionStorage?.removeItem("invite_pass_v1");
+  } catch {
+    // Ignore when storage is blocked
+  }
+}
+
 function bootstrap() {
+  cleanupLegacyStorage();
+  if ("scrollRestoration" in window.history) {
+    window.history.scrollRestoration = "manual";
+  }
+  window.scrollTo(0, 0);
+
   const params = new URLSearchParams(window.location.search);
   const skipGate = params.get("skip") === "1";
   const reducedMotion = prefersReducedMotion();

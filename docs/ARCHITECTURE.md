@@ -23,8 +23,8 @@
 │   ├── gallery.css            # Section 5: Our Memories
 │   └── footer.css             # Footer + floating audio control
 ├── js/
-│   ├── main.js                # App bootstrap, query params (?skip=1, ?now=, ?pace=off, ?reset=1), audio controller
-│   ├── pacing.js              # First-visit section pacing, Date scratch gate, scroll cue, fail-open safety net
+│   ├── main.js                # App bootstrap, query params (?skip=1, ?now=, ?pace=off), audio controller
+│   ├── pacing.js              # Stateless section pacing, Date scratch gate, scroll cue, fail-open safety net
 │   ├── utils/
 │   │   ├── dom.js             # Safe DOM helpers, asset slot resolver
 │   │   ├── motion.js          # prefers-reduced-motion helper, GSAP setup
@@ -145,7 +145,6 @@ export const INVITATION_CONFIG = {
   },
   pacing: {
     enabled: true,
-    firstVisitOnly: true,
     showCue: true,
     reducedMotionDwellMs: 1500,
     dwellMs: { hero: 3500, verse: 3000, countdown: 3000, venue: 3000, gallery: 3000 },

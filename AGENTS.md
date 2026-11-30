@@ -21,7 +21,8 @@ Build a single-page, mobile-first luxury wedding invitation website matching the
    - Images in WebP; preload only Gate + Hero assets; `loading="lazy"` below the fold; explicit `aspect-ratio` to prevent CLS.
 6. **Accessibility**: Real `<button>` elements, keyboard operable, descriptive `alt` text, visible `:focus-visible`, `role="timer"` for countdown (no chatty `aria-live`).
 7. **Mobile-first**: Designed for WhatsApp in-app mobile browsers (`100dvh`, `env(safe-area-inset-*)`).
-8. **Dev query params**: `?skip=1` (skip envelope gate), `?now=<ISO>` (override current clock for countdown testing).
+8. **Dev query params**: `?skip=1` (skip envelope gate and pacing locks), `?pace=off` (disable pacing locks only), `?now=<ISO>` (override current clock for countdown testing).
+9. **No client-side persistence**: No client-side persistence of any kind (`localStorage`, `sessionStorage`, `IndexedDB`, cookies, Cache API, service workers, tracking). Every page load behaves as a first visit. State lives in memory only.
 
 ## File Map
 - `docs/PRD.md` — Scope, section list, per-section acceptance criteria, v1 non-goals.

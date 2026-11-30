@@ -1,7 +1,6 @@
 import { qs } from "./utils/dom.js";
 import { refreshScrollTriggers } from "./scroll.js";
 
-const STORAGE_KEY = "invite_pass_v1";
 const SAFETY_TIMEOUT_MS = 60000;
 const VISIBILITY_RATIO = 0.6;
 
@@ -27,30 +26,6 @@ let intersectionObserver = null;
 let observedEl = null;
 let pendingClipRaf = null;
 const cleanupFns = [];
-
-function safeGetVisited() {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function safeSetVisited() {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, "1");
-  } catch {
-    // Storage unavailable (private mode / disabled); fail silently
-  }
-}
-
-function safeClearVisited() {
-  try {
-    window.localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    // Storage unavailable; fail silently
-  }
-}
 
 function setCueHidden(hidden) {
   if (!cueEl) return;
@@ -266,10 +241,6 @@ export function unlockAll(reason = "manual") {
     stageEl.style.overflow = "";
   }
   setCueHidden(true);
-
-  if (reason === "completed" || reason === "footer-reached" || reason === "end-reached") {
-    safeSetVisited();
-  }
   refreshScrollTriggers();
 }
 
@@ -311,14 +282,9 @@ export function init(ctx) {
     showCue = pacingCfg.showCue !== false;
 
     const params = new URLSearchParams(window.location.search);
-    if (params.get("reset") === "1") {
-      safeClearVisited();
-    }
-
     const disabledByParam = params.get("skip") === "1" || params.get("pace") === "off";
-    const isReturning = pacingCfg.firstVisitOnly !== false && safeGetVisited();
 
-    if (!pacingCfg.enabled || disabledByParam || isReturning || !stageEl) {
+    if (!pacingCfg.enabled || disabledByParam || !stageEl) {
       isActive = false;
       isUnlockedAll = true;
       setCueHidden(true);

@@ -2,6 +2,9 @@
 _private-reference/
 _originals/
 
+# Build output (never commit — deploy from Vercel build only)
+dist/
+
 # OS & Editor
 .DS_Store
 Thumbs.db

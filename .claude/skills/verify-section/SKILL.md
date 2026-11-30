@@ -40,6 +40,10 @@ Verify:
 - Countdown uses `role="timer"` without chatty `aria-live`.
 - `prefers-reduced-motion: reduce` disables continuous sways and reveals content cleanly without broken opacity/transform states.
 
+### 4. `verify-no-persistence` Audit (MANDATORY)
+- Static grep across `index.html`, `css/`, `js/`, and `config/` for `localStorage`, `sessionStorage`, `indexedDB`, `document.cookie`, `caches`, `serviceWorker` must return zero reads/writes (only one-time legacy `removeItem("invite_pass_v1")` cleanup on load is allowed).
+- Runtime check after completing a full journey: `localStorage.length === 0`, `sessionStorage.length === 0`, `document.cookie === ""` (excluding third-party iframe cookies), `(await indexedDB.databases()).length === 0`, `(await caches.keys()).length === 0`, `(await navigator.serviceWorker.getRegistrations()).length === 0`.
+
 ## Output Format
 - Structured `PASS` / `FAIL` report per check (`verify-assets`, Mobile `390x844`, Desktop `1280x800`, A11y, Motion, Console).
 - Actionable defect list if any check fails.
