@@ -4,15 +4,15 @@
  */
 export const INVITATION_CONFIG = {
   meta: {
-    title: "Hesham & Mariam — Wedding Invitation",
-    description: "أنت مدعو لحضور حفل زفاف Hesham & Mariam.",
+    title: "Hesham & Mariem — Wedding Invitation",
+    description: "أنت مدعو لحضور حفل زفاف Hesham & Mariem.",
     lang: "en",
   },
   couple: {
     partnerOne: "Hesham",
-    partnerTwo: "Mariam",
+    partnerTwo: "Mariem",
     ampersand: "&",
-    displayNames: "Hesham & Mariam",
+    displayNames: "Hesham & Mariem",
   },
   gate: {
     ariaLabel: "Open invitation",
